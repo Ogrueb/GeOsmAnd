@@ -22,10 +22,19 @@ data, merges the maps, converts them with OsmAndMapCreator and checks the result
 with Docker or on Debian/Ubuntu; see [`pipeline/README.md`](pipeline/README.md). Licence
 status for every source map is in [`pipeline/licences.json`](pipeline/licences.json).
 
-The repository holds code only, not downloaded source data or built maps.
+The repository holds code only, not downloaded source data or built maps, apart from the
+14 sourced reference pictures in `pipeline/refimages/sourced/`.
+
+## Notes
+
+* [What we learned about OsmAnd](docs/osmand-notes.md): tap cards, article pages, styles,
+  zoom levels, `.osf` plugins and pictures on waypoints. Useful for any custom OsmAnd map.
+* [Building large states](docs/scaling.md): memory and time per step, measured on Utah.
+* [Reference points](docs/reference-points.md): how the picture points are placed.
 
 ## Licence
 
 The code in this repository is under the GNU General Public License v3.0 (see `LICENSE`). The map data it
 downloads and the maps it builds keep their own licences, listed in each release's
-`ATTRIBUTION.md`.
+`ATTRIBUTION.md`. The sourced reference pictures keep theirs too, listed in
+[`pipeline/refimages/sourced/CREDITS.md`](pipeline/refimages/sourced/CREDITS.md).

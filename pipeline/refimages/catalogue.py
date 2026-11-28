@@ -4,7 +4,7 @@
   catalogue.py OUT.csv --tier1 tier1.json [--sourced catalogue_pilot.csv --sourced-dir images/] [--state-tag co]
 
 Tier 1 rows come from draw.py (tier1.json); sourced rows (tiers 2 and 3) come
-from the sourced-images CSV (catalogue_sourced.csv), whose columns this catalogue keeps. Added here:
+from the sourced-images CSV (sourced/catalogue.csv), whose columns this catalogue keeps. Added here:
 short_name (the waypoint name for site, line and area points), tier, kind,
 line_ends (lat,lon;lat,lon for line anchors, parsed from position_note), bytes.
 

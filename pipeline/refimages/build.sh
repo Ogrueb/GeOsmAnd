@@ -8,8 +8,8 @@
 #   MINES_GPKG     mines.gpkg (from ../mines/prepare_mines.py)
 #   COLUMNS_JSON   Macrostrat columns for the state: {col_id: {name, units: [...]}}, from
 #                  https://macrostrat.org/api/units?col_id=... (CC BY 4.0)
-#   SOURCED        folder whose images/ subfolder holds the sourced photos and USGS sheet crops named in
-#                  catalogue_sourced.csv (override the CSV with SOURCED_CSV)
+#   SOURCED        folder with catalogue.csv and images/ for the sourced photos and USGS sheet crops
+#                  (default: sourced/ next to this script; credits in sourced/CREDITS.md)
 # Network: Macrostrat /columns (column outlines), cached in WORKDIR/raw/cols.json.
 # Afterwards, clip the .osf to the state border with clip_osf.py.
 set -euo pipefail
@@ -18,8 +18,8 @@ GEO=$(realpath "${GEO_OBF:?set GEO_OBF}")
 SD=$(realpath "${SD_OBF:?set SD_OBF}")
 MINES=$(realpath "${MINES_GPKG:?set MINES_GPKG}")
 COLS=$(realpath "${COLUMNS_JSON:?set COLUMNS_JSON}")
-SRC=$(realpath "${SOURCED:?set SOURCED}")
-SRC_CSV=${SOURCED_CSV:-$HERE/catalogue_sourced.csv}
+SRC=$(realpath "${SOURCED:-$HERE/sourced}")
+SRC_CSV=$SRC/catalogue.csv
 mkdir -p "$W/raw" "$OUT"; cd /
 BB=-109.1,41.05,-102.0,36.95
 [ -s "$W/raw/geo_z15.osm" ] || "$MC/inspector.sh" -vmap -vmapobjects -vmapcoordinates -osm -zoom=15 "-bbox=$BB" "$GEO" 2>/dev/null > "$W/raw/geo_z15.osm"

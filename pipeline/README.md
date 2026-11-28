@@ -231,9 +231,10 @@ Releases page:
   columns, stereonets, cross-sections, map explanation) and packs them as an
   OsmAnd `.osf`. Run `refimages/build.sh WORKDIR OUTDIR` with the inputs named
   at the top of the script, then `refimages/clip_osf.py` to drop points
-  outside the state outline. `catalogue_sourced.csv` lists every sourced photo
-  and USGS sheet crop with its source URL, author and licence; the image files
-  themselves are not in the repository (fetch them from those URLs).
+  outside the state outline. The sourced photos and USGS sheet crops are in
+  `refimages/sourced/`, with their authors, sources and licences in
+  `sourced/CREDITS.md`. They keep their own licences (CC BY, CC BY-SA, CC0,
+  public domain), not this repository's.
 * `release/build_release.py OUT --inputs BUILD_DIR` zips the three OBFs,
   writes the thin `GeOsm_Colorado.osf` plugin (style, icon and download links
   under `--tag`), recolours the reference points and merges the attribution.
