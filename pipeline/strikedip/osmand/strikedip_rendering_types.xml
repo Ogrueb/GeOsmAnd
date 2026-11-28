@@ -1,0 +1,21 @@
+	<!-- Strike and dip add-on (strikedip/orientation.py): pre-rotated short lines
+	     and a point per measurement (dot icon, dip label, tap card); stored from z15 only.
+	     Built into the separate <Name>_strike_dip_2.obf. -->
+	<category name="geology_strikedip">
+		<type tag="geology" value="dip_point" minzoom="15" />
+		<type tag="geology" value="dip_outline" minzoom="15" />
+		<type tag="geology" value="orientation" minzoom="15" />
+		<type tag="geology" value="strike" minzoom="15" />
+		<type tag="geology" value="dip_tick" minzoom="15" />
+		<type tag="geology" value="dip_bar" minzoom="15" />
+		<type tag="geology" value="dip_triangle" minzoom="15" />
+		<type tag="geology" value="dip_label" minzoom="15" />
+		<type tag="geology:orientation" value="bedding" additional="true" minzoom="15" />
+		<type tag="geology:orientation" value="overturned" additional="true" minzoom="15" />
+		<type tag="geology:orientation" value="vertical" additional="true" minzoom="15" />
+		<type tag="geology:orientation" value="horizontal" additional="true" minzoom="15" />
+		<type tag="geology:orientation" value="foliation" additional="true" minzoom="15" />
+		<type tag="geology:orientation" value="strike_only" additional="true" minzoom="15" />
+		<type tag="geology:dip" additional="text" minzoom="15" order="70" />
+		<type tag="geology:strike" additional="text" minzoom="15" order="71" />
+	</category>

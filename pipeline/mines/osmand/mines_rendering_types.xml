@@ -1,0 +1,41 @@
+	<!-- USGS mine features (USMIN topo mine symbols) and MRDS mineral sites, both public domain.
+	     Paste inside <osmand_types> next to the geology_macrostrat category.
+	     Not yet merged into osmand/geology_rendering_types.xml: that waits for the v06 test.
+	     Stock tags these features also carry (man_made=adit|mineshaft|spoil_heap,
+	     historic=mine, landuse=quarry, geological=outcrop, name, description,
+	     website, direction) are already in OsmAnd's own rendering_types.xml. -->
+	<category name="geology_mines">
+		<type tag="geology" value="mine_feature" minzoom="13" />
+		<type tag="geology" value="mineral_site" minzoom="13" />
+		<type tag="mine:class" value="adit" additional="true" minzoom="13" />
+		<type tag="mine:class" value="shaft" additional="true" minzoom="13" />
+		<type tag="mine:class" value="prospect" additional="true" minzoom="13" />
+		<type tag="mine:class" value="pit" additional="true" minzoom="13" />
+		<type tag="mine:class" value="dump" additional="true" minzoom="13" />
+		<type tag="mine:class" value="tailings_pond" additional="true" minzoom="13" />
+		<type tag="mine:class" value="placer" additional="true" minzoom="13" />
+		<type tag="mine:class" value="mill" additional="true" minzoom="13" />
+		<type tag="mine:class" value="mine" additional="true" minzoom="13" />
+		<type tag="mine:class" value="other" additional="true" minzoom="13" />
+		<type tag="mine:status" value="occurrence" additional="true" minzoom="13" />
+		<type tag="mine:status" value="prospect" additional="true" minzoom="13" />
+		<type tag="mine:status" value="producer" additional="true" minzoom="13" />
+		<type tag="mine:status" value="past_producer" additional="true" minzoom="13" />
+		<type tag="mine:status" value="plant" additional="true" minzoom="13" />
+		<type tag="mrds:grade" value="A" additional="true" minzoom="13" />
+		<type tag="mrds:grade" value="B" additional="true" minzoom="13" />
+		<type tag="mrds:grade" value="C" additional="true" minzoom="13" />
+		<type tag="mrds:grade" value="D" additional="true" minzoom="13" />
+		<type tag="mrds:grade" value="E" additional="true" minzoom="13" />
+		<type tag="mine:type" additional="text" minzoom="13" order="80" />
+		<type tag="mineral:commodity" additional="text" minzoom="13" order="81" />
+		<type tag="mineral:commodity:minor" additional="text" minzoom="13" order="82" />
+		<type tag="mineral:ore" additional="text" minzoom="13" order="83" />
+		<type tag="mineral:gangue" additional="text" minzoom="13" order="84" />
+		<type tag="host_rock" additional="text" minzoom="13" order="85" />
+		<type tag="deposit:type" additional="text" minzoom="13" order="86" />
+		<type tag="mine:operation" additional="text" minzoom="13" order="87" />
+		<type tag="source:date" additional="text" minzoom="13" order="88" />
+		<type tag="ref:usmin" additional="text" minzoom="13" order="89" />
+		<type tag="ref:mrds" additional="text" minzoom="13" order="90" />
+	</category>

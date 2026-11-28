@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+pipeline/raw/
+pipeline/work/
+pipeline/out/
+geology-data/
+*.obf
+*.osf
+*.obf.zip
+*.gpkg

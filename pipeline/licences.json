@@ -1,0 +1,285 @@
+{
+ "_note": "Licence status of every source that goes into a build. Status: 'clear' = open licence or public domain, credit only; 'likely clear' = public domain content with a gap in the paper trail; 'unclear' = no licence that allows redistributing a modified copy, needs the publisher's permission or removal before public release. A Macrostrat source_id missing here is reported as 'not yet checked' by 08_attribution.py. Checked 2026-11-26 for the Colorado build.",
+ "checked": "2026-11-26",
+ "source_maps": {
+  "186": {
+   "licence": "Public domain (U.S. federal government work)",
+   "status": "clear",
+   "basis": "USGS publication; works of the U.S. federal government are not under copyright (17 U.S.C. 105). Credit requested by USGS policy."
+  },
+  "492": {
+   "licence": "Public domain (U.S. federal government work)",
+   "status": "clear",
+   "basis": "USGS publication; works of the U.S. federal government are not under copyright (17 U.S.C. 105). Credit requested by USGS policy."
+  },
+  "208": {
+   "licence": "Public domain (U.S. federal government work)",
+   "status": "clear",
+   "basis": "USGS publication; works of the U.S. federal government are not under copyright (17 U.S.C. 105). Credit requested by USGS policy."
+  },
+  "35": {
+   "licence": "Public domain (U.S. federal government work)",
+   "status": "clear",
+   "basis": "USGS publication; works of the U.S. federal government are not under copyright (17 U.S.C. 105). Credit requested by USGS policy."
+  },
+  "37": {
+   "licence": "Public domain (U.S. federal government work)",
+   "status": "clear",
+   "basis": "USGS publication; works of the U.S. federal government are not under copyright (17 U.S.C. 105). Credit requested by USGS policy."
+  },
+  "294": {
+   "licence": "Public domain (U.S. federal government work)",
+   "status": "clear",
+   "basis": "USGS publication; works of the U.S. federal government are not under copyright (17 U.S.C. 105). Credit requested by USGS policy."
+  },
+  "51": {
+   "licence": "Public domain (U.S. federal government work)",
+   "status": "clear",
+   "basis": "National Park Service product; U.S. federal work, not under copyright."
+  },
+  "64": {
+   "licence": "Public domain (U.S. federal government work)",
+   "status": "clear",
+   "basis": "USGS publication; works of the U.S. federal government are not under copyright (17 U.S.C. 105). Credit requested by USGS policy."
+  },
+  "128": {
+   "licence": "Public domain (U.S. federal government work)",
+   "status": "clear",
+   "basis": "USGS publication; works of the U.S. federal government are not under copyright (17 U.S.C. 105). Credit requested by USGS policy."
+  },
+  "132": {
+   "licence": "Public domain (U.S. federal government work)",
+   "status": "clear",
+   "basis": "USGS publication; works of the U.S. federal government are not under copyright (17 U.S.C. 105). Credit requested by USGS policy."
+  },
+  "168": {
+   "licence": "Public domain (U.S. federal government work)",
+   "status": "clear",
+   "basis": "USGS publication; works of the U.S. federal government are not under copyright (17 U.S.C. 105). Credit requested by USGS policy."
+  },
+  "469": {
+   "licence": "Public domain (U.S. federal government work)",
+   "status": "clear",
+   "basis": "USGS publication; works of the U.S. federal government are not under copyright (17 U.S.C. 105). Credit requested by USGS policy."
+  },
+  "173": {
+   "licence": "Public domain (U.S. federal government work)",
+   "status": "clear",
+   "basis": "USGS publication; works of the U.S. federal government are not under copyright (17 U.S.C. 105). Credit requested by USGS policy."
+  },
+  "133": {
+   "licence": "Public domain (U.S. federal government work)",
+   "status": "clear",
+   "basis": "USGS publication; works of the U.S. federal government are not under copyright (17 U.S.C. 105). Credit requested by USGS policy."
+  },
+  "79": {
+   "licence": "Public domain (U.S. federal government work)",
+   "status": "clear",
+   "basis": "USGS Miscellaneous Investigations Map I-1765; the Utah Geological Survey link is only where Macrostrat found the digital copy."
+  },
+  "161": {
+   "licence": "Public domain (U.S. federal government work), adapted from an unpublished University of Colorado map",
+   "status": "likely clear",
+   "basis": "NPS Geologic Resources Inventory digital map (federal work). It adapts an unpublished 1992 University of Colorado map by Evanoff and others; NPS GRI data are distributed without use restrictions, but the CU authors' permission to NPS is not documented in what we have."
+  },
+  "471": {
+   "licence": "Public domain original (USGS 1985); 2014 digital re-release by WSGS",
+   "status": "likely clear",
+   "basis": "Love and Christiansen (1985) is a USGS map, so the content is public domain. The digital version Macrostrat used may be the WSGS 2014 re-release (MM-2014-15), which carries WSGS's own (unstated) terms."
+  },
+  "30": {
+   "licence": "No open licence found (Utah Geological Survey)",
+   "status": "unclear",
+   "basis": "UGS publishes no blanket licence; terms vary by product. UGS digital maps carry a condition that any modification be clearly reported and not attributed to or endorsed by UGS. Redistribution of a modified version (clipped, cut at overlaps, converted) is not expressly granted. Macrostrat relicenses it as CC BY 4.0, but Macrostrat cannot grant more than UGS allowed."
+  },
+  "31": {
+   "licence": "No open licence found (Utah Geological Survey)",
+   "status": "unclear",
+   "basis": "UGS publishes no blanket licence; terms vary by product. UGS digital maps carry a condition that any modification be clearly reported and not attributed to or endorsed by UGS. Redistribution of a modified version (clipped, cut at overlaps, converted) is not expressly granted. Macrostrat relicenses it as CC BY 4.0, but Macrostrat cannot grant more than UGS allowed."
+  },
+  "65": {
+   "licence": "No open licence found (Utah Geological Survey)",
+   "status": "unclear",
+   "basis": "UGS publishes no blanket licence; terms vary by product. UGS digital maps carry a condition that any modification be clearly reported and not attributed to or endorsed by UGS. Redistribution of a modified version (clipped, cut at overlaps, converted) is not expressly granted. Macrostrat relicenses it as CC BY 4.0, but Macrostrat cannot grant more than UGS allowed."
+  },
+  "46": {
+   "licence": "No open licence found (Utah Geological Survey)",
+   "status": "unclear",
+   "basis": "UGS publishes no blanket licence; terms vary by product. UGS digital maps carry a condition that any modification be clearly reported and not attributed to or endorsed by UGS. Redistribution of a modified version (clipped, cut at overlaps, converted) is not expressly granted. Macrostrat relicenses it as CC BY 4.0, but Macrostrat cannot grant more than UGS allowed."
+  },
+  "56": {
+   "licence": "No open licence found (Utah Geological Survey)",
+   "status": "unclear",
+   "basis": "UGS publishes no blanket licence; terms vary by product. UGS digital maps carry a condition that any modification be clearly reported and not attributed to or endorsed by UGS. Redistribution of a modified version (clipped, cut at overlaps, converted) is not expressly granted. Macrostrat relicenses it as CC BY 4.0, but Macrostrat cannot grant more than UGS allowed."
+  },
+  "475": {
+   "licence": "No open licence found (Utah Geological Survey)",
+   "status": "unclear",
+   "basis": "UGS publishes no blanket licence; terms vary by product. UGS digital maps carry a condition that any modification be clearly reported and not attributed to or endorsed by UGS. Redistribution of a modified version (clipped, cut at overlaps, converted) is not expressly granted. Macrostrat relicenses it as CC BY 4.0, but Macrostrat cannot grant more than UGS allowed."
+  },
+  "127": {
+   "licence": "No open licence found (Wyoming State Geological Survey)",
+   "status": "unclear",
+   "basis": "WSGS metadata says it 'encourages fair use' and asks to be contacted about citation or extensive use; no licence for redistribution. Maps are sold on sales.wsgs.wyo.gov. Macrostrat relicenses it as CC BY 4.0, but cannot grant more than WSGS allowed."
+  },
+  "176": {
+   "licence": "No open licence found (Wyoming State Geological Survey)",
+   "status": "unclear",
+   "basis": "WSGS metadata says it 'encourages fair use' and asks to be contacted about citation or extensive use; no licence for redistribution. Maps are sold on sales.wsgs.wyo.gov. Macrostrat relicenses it as CC BY 4.0, but cannot grant more than WSGS allowed."
+  },
+  "149": {
+   "licence": "No open licence found (Wyoming State Geological Survey)",
+   "status": "unclear",
+   "basis": "WSGS metadata says it 'encourages fair use' and asks to be contacted about citation or extensive use; no licence for redistribution. Maps are sold on sales.wsgs.wyo.gov. Macrostrat relicenses it as CC BY 4.0, but cannot grant more than WSGS allowed."
+  },
+  "183": {
+   "licence": "No open licence found (Wyoming State Geological Survey)",
+   "status": "unclear",
+   "basis": "WSGS metadata says it 'encourages fair use' and asks to be contacted about citation or extensive use; no licence for redistribution. Maps are sold on sales.wsgs.wyo.gov. Macrostrat relicenses it as CC BY 4.0, but cannot grant more than WSGS allowed."
+  },
+  "467": {
+   "licence": "No open licence found (New Mexico Bureau of Geology and Mineral Resources)",
+   "status": "unclear",
+   "basis": "NMBGMR asks that derivative work cite the map; one of its ArcGIS items says 'no access and use limitations', but there is no explicit licence for redistribution. Published in cooperation with the USGS. Low risk, still not explicit."
+  },
+  "495": {
+   "licence": "All rights reserved (Kansas Geological Survey)",
+   "status": "unclear",
+   "basis": "The KGS website's use terms ask for a citation ending 'All Rights Reserved' and give no licence for redistribution."
+  },
+  "490": {
+   "licence": "No open licence found (Arizona Geological Survey)",
+   "status": "unclear",
+   "basis": "AZGS distributes its maps free, but no licence for the Map 35 data was found."
+  }
+ },
+ "other_data": {
+  "macrostrat": {
+   "what": "Macrostrat compilation: unit polygons, names, ages, lithology, descriptions, colours, fault and fold lines (01, 01b), regional columns (diagrams, reference drawings)",
+   "licence": "CC BY 4.0",
+   "status": "clear",
+   "basis": "Macrostrat API metadata: 'license: CC-BY 4.0'. Requires credit to Macrostrat and to each original source (by source_id). The rights in each underlying map are recorded per source_id under source_maps."
+  },
+  "qfaults": {
+   "what": "Quaternary fault ages, slip rates and some traces (03c)",
+   "licence": "Public domain (USGS)",
+   "status": "clear",
+   "basis": "USGS Quaternary Fault and Fold Database, distributed by the USGS Earthquake Hazards Program as a federal product. Compiled with state surveys (Colorado Geological Survey for Colorado); credit both."
+  },
+  "pbdb": {
+   "what": "Fossil summaries per formation (03d)",
+   "licence": "CC0 1.0",
+   "status": "clear",
+   "basis": "PBDB data service header: 'Data License: Creative Commons CC0' (checked 2026-11-26). No sites or coordinates are shipped."
+  },
+  "usmin": {
+   "what": "Mine features, mines add-on",
+   "licence": "Public domain (USGS)",
+   "status": "clear",
+   "basis": "Horton and San Juan, USGS data release doi:10.5066/F78W3CHG."
+  },
+  "mrds": {
+   "what": "Mineral sites, mines add-on",
+   "licence": "Public domain (USGS)",
+   "status": "clear",
+   "basis": "USGS Mineral Resources Data System, Data Series 20."
+  },
+  "horton_caine_2019": {
+   "what": "Front Range strike and dip, strike-and-dip add-on",
+   "licence": "Public domain (USGS)",
+   "status": "clear",
+   "basis": "USGS data release doi:10.5066/P96RZ6H8."
+  },
+  "macrostrat_points": {
+   "what": "Strike and dip from Macrostrat map points, strike-and-dip add-on",
+   "licence": "CC BY 4.0 (Macrostrat); underlying rights per source_id",
+   "status": "per source map",
+   "basis": "Colorado uses SIM 3382 (186), SIM 3399 (208), Vermejo Peak (168): public domain; Baggs (176, WSGS): unclear, 5 measurements."
+  },
+  "us_atlas": {
+   "what": "Region boxes and state outline",
+   "licence": "ISC (us-atlas); US Census boundaries, public domain",
+   "status": "clear",
+   "basis": "us-atlas package licence."
+  },
+  "project_drawings": {
+   "what": "Generated drawings: symbol key, time-scale key, 27 regional columns, 84 stereonets, page diagrams",
+   "licence": "CC BY 4.0 (project's own drawings)",
+   "status": "clear",
+   "basis": "Drawn by the build from Macrostrat (CC BY 4.0) and USGS (public domain) data; credit Macrostrat."
+  }
+ },
+ "reference_images": {
+  "_catalogue": "geology-refimages/catalogue.csv (licence and URL per row; the 113 tier 1 drawings are project_drawings)",
+  "geology_co_ref01_fountain.jpg": {
+   "licence": "CC BY 2.0",
+   "status": "clear",
+   "basis": "Credit author, title, licence and source URL (done in every point description and catalogue.csv)."
+  },
+  "geology_co_ref02_lyons.jpg": {
+   "licence": "CC BY 2.0",
+   "status": "clear",
+   "basis": "Credit author, title, licence and source URL (done in every point description and catalogue.csv)."
+  },
+  "geology_co_ref03_morrison.jpg": {
+   "licence": "CC BY 2.0",
+   "status": "clear",
+   "basis": "Credit author, title, licence and source URL (done in every point description and catalogue.csv)."
+  },
+  "geology_co_ref04_dakota.jpg": {
+   "licence": "CC BY 2.0",
+   "status": "clear",
+   "basis": "Credit author, title, licence and source URL (done in every point description and catalogue.csv)."
+  },
+  "geology_co_ref05_idahosprings.jpg": {
+   "licence": "CC BY 2.0",
+   "status": "clear",
+   "basis": "Credit author, title, licence and source URL (done in every point description and catalogue.csv)."
+  },
+  "geology_co_ref06_dinoridge_tracks.jpg": {
+   "licence": "CC BY 2.0",
+   "status": "clear",
+   "basis": "Credit author, title, licence and source URL (done in every point description and catalogue.csv)."
+  },
+  "geology_co_ref07_redrocks_unconformity.jpg": {
+   "licence": "CC0 1.0",
+   "status": "clear",
+   "basis": "Credit author, title, licence and source URL (done in every point description and catalogue.csv)."
+  },
+  "geology_co_ref08_flatirons.jpg": {
+   "licence": "CC BY-SA 2.5",
+   "status": "clear (share-alike accepted 2026-11-26)",
+   "basis": "The resized copy must stay CC BY-SA 2.5 and say it was resized; the rest of the .osf is not affected (collection, not adaptation)."
+  },
+  "geology_co_ref09_tablemountain.jpg": {
+   "licence": "CC BY 2.0",
+   "status": "clear",
+   "basis": "Credit author, title, licence and source URL (done in every point description and catalogue.csv)."
+  },
+  "geology_co_ref10_eldorado.jpg": {
+   "licence": "Public domain (PD-self)",
+   "status": "clear",
+   "basis": "Credit author, title, licence and source URL (done in every point description and catalogue.csv)."
+  },
+  "geology_co_ref11_section_FF.png": {
+   "licence": "Public domain (USGS)",
+   "status": "clear",
+   "basis": "Credit author, title, licence and source URL (done in every point description and catalogue.csv)."
+  },
+  "geology_co_ref12_section_GG.png": {
+   "licence": "Public domain (USGS)",
+   "status": "clear",
+   "basis": "Credit author, title, licence and source URL (done in every point description and catalogue.csv)."
+  },
+  "geology_co_ref13_denverwest_correlation.png": {
+   "licence": "Public domain (USGS)",
+   "status": "clear",
+   "basis": "Credit author, title, licence and source URL (done in every point description and catalogue.csv)."
+  },
+  "geology_co_ref14_denverwest_mapunits.png": {
+   "licence": "Public domain (USGS)",
+   "status": "clear",
+   "basis": "Credit author, title, licence and source URL (done in every point description and catalogue.csv)."
+  }
+ }
+}

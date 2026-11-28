@@ -1,0 +1,315 @@
+	<!-- Geology units from Macrostrat (macrostrat.org, CC BY 4.0).
+	     Paste inside <osmand_types>, e.g. just before </osmand_types>.
+	     geology=unit       : unit polygons (main map objects, indexed for map)
+	     geology=unit_point : one point per polygon carrying the same tags (tap fallback)
+	     geology=fault|fold|dike : lines
+	     additional="text"  : free text stored with the object, not a dictionary value
+	     additional="true"  : small fixed value set (used by the style for fills) -->
+	<category name="geology_macrostrat">
+		<type tag="geology" value="unit" minzoom="6" />
+		<type tag="geology" value="unit_point" minzoom="13" />
+		<type tag="geology:class" value="igneous" additional="true" minzoom="6" />
+		<type tag="geology:class" value="metamorphic" additional="true" minzoom="6" />
+		<type tag="geology:class" value="sedimentary" additional="true" minzoom="6" />
+		<type tag="geology:class" value="unconsolidated" additional="true" minzoom="6" />
+		<type tag="geology:class" value="unknown" additional="true" minzoom="6" />
+		<type tag="age" additional="text" minzoom="6" order="60" />
+		<type tag="age:ma" additional="text" minzoom="6" order="61" />
+		<type tag="lith" additional="text" minzoom="6" order="62" />
+		<type tag="strat_name" additional="text" minzoom="6" order="63" />
+		<type tag="descrip" additional="text" minzoom="13" order="64" />
+		<type tag="geology:color" additional="text" minzoom="6" order="65" />
+		<type tag="ref:macrostrat" additional="text" minzoom="6" order="66" />
+		<!-- combined "age | lith | strat_name | descrip", stored on polygons and points -->
+		<type tag="description" additional="text" minzoom="13" order="67" />
+		<!-- fossils known from the unit's formation (Paleobiology Database, CC0): z13+ like description -->
+		<type tag="fossils" additional="text" minzoom="13" order="69" />
+		<type tag="fossils:genera" additional="text" minzoom="13" order="70" />
+		<type tag="fossils:collections" additional="text" minzoom="13" order="71" />
+		<!-- short map label (abbreviated name), drawn by the style; tap shows the full name -->
+		<type tag="geology:label" additional="text" minzoom="9" order="68" />
+		<!-- lines from Macrostrat's carto tiles (faults, fold axes, dikes) -->
+		<type tag="geology" value="fault" minzoom="6" />
+		<type tag="geology" value="fold" minzoom="6" />
+		<type tag="geology" value="dike" minzoom="12" />
+		<type tag="geology:fold" value="anticline" additional="true" minzoom="6" />
+		<type tag="geology:fold" value="syncline" additional="true" minzoom="6" />
+		<type tag="geology:overturned" value="yes" additional="true" minzoom="6" />
+		<type tag="geology:certainty" value="certain" additional="true" minzoom="6" />
+		<type tag="geology:certainty" value="approximate" additional="true" minzoom="6" />
+		<type tag="geology:certainty" value="concealed" additional="true" minzoom="6" />
+		<!-- Quaternary faults (USGS Qfaults, public domain), from 03c_qfaults.py.
+		     fault:activity is a small value set so the style can colour young faults. -->
+		<!-- tap point on each Quaternary fault, about every 1.5 km (also geological=outcrop, a POI) -->
+		<type tag="geology" value="fault_point" minzoom="13" />
+		<type tag="geology:tap" value="fault" additional="true" minzoom="13" />
+		<type tag="fault:activity" value="historic" additional="true" minzoom="9" />
+		<type tag="fault:activity" value="holocene" additional="true" minzoom="9" />
+		<type tag="fault:activity" value="late_quaternary" additional="true" minzoom="9" />
+		<type tag="fault:activity" value="middle_late_quaternary" additional="true" minzoom="9" />
+		<type tag="fault:activity" value="quaternary" additional="true" minzoom="9" />
+		<type tag="fault:qfaults_class" value="A" additional="true" minzoom="9" />
+		<type tag="fault:qfaults_class" value="B" additional="true" minzoom="9" />
+		<type tag="fault:age" additional="text" minzoom="12" order="69" />
+		<type tag="fault:slip_rate" additional="text" minzoom="12" order="70" />
+		<type tag="fault:slip_sense" additional="text" minzoom="12" order="71" />
+		<type tag="ref:qfaults" additional="text" minzoom="12" order="72" />
+		<type tag="website" additional="text" minzoom="12" order="73" />
+		<!-- Macrostrat colour snapped to the 216 web-safe colours, so the style can match it -->
+		<type tag="geology:fill" value="000000" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="000033" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="000066" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="000099" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="0000cc" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="0000ff" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="003300" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="003333" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="003366" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="003399" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="0033cc" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="0033ff" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="006600" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="006633" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="006666" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="006699" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="0066cc" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="0066ff" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="009900" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="009933" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="009966" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="009999" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="0099cc" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="0099ff" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="00cc00" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="00cc33" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="00cc66" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="00cc99" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="00cccc" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="00ccff" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="00ff00" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="00ff33" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="00ff66" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="00ff99" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="00ffcc" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="00ffff" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="330000" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="330033" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="330066" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="330099" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="3300cc" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="3300ff" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="333300" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="333333" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="333366" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="333399" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="3333cc" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="3333ff" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="336600" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="336633" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="336666" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="336699" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="3366cc" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="3366ff" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="339900" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="339933" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="339966" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="339999" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="3399cc" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="3399ff" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="33cc00" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="33cc33" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="33cc66" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="33cc99" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="33cccc" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="33ccff" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="33ff00" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="33ff33" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="33ff66" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="33ff99" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="33ffcc" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="33ffff" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="660000" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="660033" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="660066" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="660099" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="6600cc" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="6600ff" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="663300" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="663333" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="663366" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="663399" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="6633cc" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="6633ff" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="666600" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="666633" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="666666" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="666699" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="6666cc" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="6666ff" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="669900" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="669933" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="669966" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="669999" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="6699cc" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="6699ff" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="66cc00" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="66cc33" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="66cc66" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="66cc99" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="66cccc" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="66ccff" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="66ff00" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="66ff33" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="66ff66" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="66ff99" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="66ffcc" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="66ffff" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="990000" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="990033" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="990066" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="990099" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="9900cc" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="9900ff" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="993300" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="993333" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="993366" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="993399" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="9933cc" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="9933ff" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="996600" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="996633" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="996666" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="996699" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="9966cc" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="9966ff" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="999900" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="999933" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="999966" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="999999" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="9999cc" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="9999ff" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="99cc00" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="99cc33" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="99cc66" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="99cc99" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="99cccc" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="99ccff" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="99ff00" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="99ff33" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="99ff66" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="99ff99" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="99ffcc" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="99ffff" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="cc0000" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="cc0033" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="cc0066" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="cc0099" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="cc00cc" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="cc00ff" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="cc3300" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="cc3333" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="cc3366" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="cc3399" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="cc33cc" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="cc33ff" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="cc6600" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="cc6633" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="cc6666" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="cc6699" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="cc66cc" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="cc66ff" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="cc9900" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="cc9933" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="cc9966" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="cc9999" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="cc99cc" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="cc99ff" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="cccc00" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="cccc33" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="cccc66" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="cccc99" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="cccccc" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ccccff" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ccff00" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ccff33" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ccff66" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ccff99" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ccffcc" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ccffff" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ff0000" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ff0033" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ff0066" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ff0099" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ff00cc" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ff00ff" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ff3300" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ff3333" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ff3366" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ff3399" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ff33cc" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ff33ff" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ff6600" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ff6633" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ff6666" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ff6699" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ff66cc" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ff66ff" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ff9900" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ff9933" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ff9966" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ff9999" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ff99cc" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ff99ff" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ffcc00" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ffcc33" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ffcc66" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ffcc99" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ffcccc" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ffccff" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ffff00" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ffff33" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ffff66" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ffff99" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ffffcc" additional="true" minzoom="6" />
+		<type tag="geology:fill" value="ffffff" additional="true" minzoom="6" />
+	</category>
+	<!-- USGS mine features (USMIN topo mine symbols) and MRDS mineral sites, both public domain.
+	     Built into the separate <Name>_mines_2.obf add-on.
+	     Stock tags these features also carry (man_made=adit|mineshaft|spoil_heap,
+	     historic=mine, landuse=quarry, geological=outcrop, name, description,
+	     website, direction) are already in OsmAnd's own rendering_types.xml. -->
+	<category name="geology_mines">
+		<type tag="geology" value="mine_feature" minzoom="13" />
+		<type tag="geology" value="mineral_site" minzoom="13" />
+		<type tag="mine:class" value="adit" additional="true" minzoom="13" />
+		<type tag="mine:class" value="shaft" additional="true" minzoom="13" />
+		<type tag="mine:class" value="prospect" additional="true" minzoom="13" />
+		<type tag="mine:class" value="pit" additional="true" minzoom="13" />
+		<type tag="mine:class" value="dump" additional="true" minzoom="13" />
+		<type tag="mine:class" value="tailings_pond" additional="true" minzoom="13" />
+		<type tag="mine:class" value="placer" additional="true" minzoom="13" />
+		<type tag="mine:class" value="mill" additional="true" minzoom="13" />
+		<type tag="mine:class" value="mine" additional="true" minzoom="13" />
+		<type tag="mine:class" value="other" additional="true" minzoom="13" />
+		<type tag="mine:status" value="occurrence" additional="true" minzoom="13" />
+		<type tag="mine:status" value="prospect" additional="true" minzoom="13" />
+		<type tag="mine:status" value="producer" additional="true" minzoom="13" />
+		<type tag="mine:status" value="past_producer" additional="true" minzoom="13" />
+		<type tag="mine:status" value="plant" additional="true" minzoom="13" />
+		<type tag="mrds:grade" value="A" additional="true" minzoom="13" />
+		<type tag="mrds:grade" value="B" additional="true" minzoom="13" />
+		<type tag="mrds:grade" value="C" additional="true" minzoom="13" />
+		<type tag="mrds:grade" value="D" additional="true" minzoom="13" />
+		<type tag="mrds:grade" value="E" additional="true" minzoom="13" />
+		<type tag="mine:type" additional="text" minzoom="13" order="80" />
+		<type tag="mineral:commodity" additional="text" minzoom="13" order="81" />
+		<type tag="mineral:commodity:minor" additional="text" minzoom="13" order="82" />
+		<type tag="mineral:ore" additional="text" minzoom="13" order="83" />
+		<type tag="mineral:gangue" additional="text" minzoom="13" order="84" />
+		<type tag="host_rock" additional="text" minzoom="13" order="85" />
+		<type tag="deposit:type" additional="text" minzoom="13" order="86" />
+		<type tag="mine:operation" additional="text" minzoom="13" order="87" />
+		<type tag="source:date" additional="text" minzoom="13" order="88" />
+		<type tag="ref:usmin" additional="text" minzoom="13" order="89" />
+		<type tag="ref:mrds" additional="text" minzoom="13" order="90" />
+	</category>

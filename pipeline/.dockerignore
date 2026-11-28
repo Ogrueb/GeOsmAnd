@@ -1,0 +1,8 @@
+raw
+work
+out
+*.obf
+*.zip
+*.log
+__pycache__
+regions.ocbf
