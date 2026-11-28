@@ -26,6 +26,6 @@ The repository holds code only, not downloaded source data or built maps.
 
 ## Licence
 
-The code in this repository is under the MIT licence (see `LICENSE`). The map data it
+The code in this repository is under the GNU General Public License v3.0 (see `LICENSE`). The map data it
 downloads and the maps it builds keep their own licences, listed in each release's
 `ATTRIBUTION.md`.
