@@ -1,0 +1,78 @@
+{
+ "_note": "Downloadable strike-and-dip point layers beyond the Horton and Caine CSV and Macrostrat. fetch_points.py downloads each one whose bbox touches the build box into the cache and lists it in inputs.json. scale: 24000 sorts it before the Macrostrat maps, 100000 after them (the duplicate check keeps the first). srs: only for files without a .prj. skip_source_maps: rows whose Source_Map starts with one of these are left out (licence not clear). Strike is right-hand rule in all of them (checked 29 Nov 2026 against known regional dips).",
+ "sources": [
+  {
+   "id": "nps_colm",
+   "label": "NPS Geologic Resources Inventory, Colorado National Monument (from USGS I-2740 and MF-2363)",
+   "citation": "National Park Service Geologic Resources Inventory, Digital Geologic-GIS Map of Colorado National Monument and Vicinity, Colorado (COLM), adapted from USGS I-2740 (Scott and others 2001) and MF-2363 (Scott and others 2002), https://irma.nps.gov/DataStore/Reference/Profile/2309643",
+   "licence": "Public domain (U.S. federal government work)",
+   "url": "https://irma.nps.gov/DataStore/DownloadFile/719982?Reference=2309643",
+   "file": "colm_geology_gpkg.zip",
+   "member": "colm_geology.gpkg",
+   "layer": "COLM_Geologic_Attitude_Observation_Localities",
+   "scale": 24000,
+   "bbox": [-108.757, 38.973, -108.512, 39.129]
+  },
+  {
+   "id": "nps_dino",
+   "label": "NPS Geologic Resources Inventory, Dinosaur National Monument (from USGS GQ maps)",
+   "citation": "National Park Service Geologic Resources Inventory, Digital Geologic-GIS Map of Dinosaur National Monument and Vicinity, Colorado and Utah (DINO), adapted from USGS Geologic Quadrangle Maps by Hansen, Rowley, Dyni, Cullins, Carrara, Kinney and Pipiringos (1968 to 1991), https://irma.nps.gov/DataStore/Reference/Profile/2302704",
+   "licence": "Public domain (U.S. federal government work)",
+   "url": "https://irma.nps.gov/DataStore/DownloadFile/700407?Reference=2302704",
+   "file": "dino_geology_gpkg.zip",
+   "member": "dino_geology.gpkg",
+   "layer": "DINO_Geologic_Attitude_Observation_Localities",
+   "scale": 24000,
+   "bbox": [-109.38, 40.121, -108.281, 40.755]
+  },
+  {
+   "id": "nps_blca_cure",
+   "label": "NPS Geologic Resources Inventory, Black Canyon of the Gunnison and Curecanti (from USGS GQ maps and I-584)",
+   "citation": "National Park Service Geologic Resources Inventory, Digital Geologic-GIS Map of Black Canyon of the Gunnison National Park, Curecanti National Recreation Area, and Vicinity, Colorado (BLCA_CURE), adapted from USGS I-584 (Hansen 1968) and USGS GQ maps by Hedlund, Olson, Dickinson and Hansen (1965 to 1975), https://irma.nps.gov/DataStore/Reference/Profile/2298938",
+   "licence": "Public domain (U.S. federal government work); the CGS OF-06-04 and Western State College rows are left out",
+   "url": "https://irma.nps.gov/DataStore/DownloadFile/686614?Reference=2298938",
+   "file": "blca_cure_geology_gpkg.zip",
+   "member": "blca_cure_geology.gpkg",
+   "layer": "BLCA_Geologic_Attitude_Observation_Localities",
+   "skip_source_maps": ["CGS", "Western State College"],
+   "scale": 24000,
+   "bbox": [-107.881, 38.245, -106.871, 38.744]
+  },
+  {
+   "id": "nps_mepa",
+   "label": "NPS Geologic Resources Inventory, Medano Pass, Great Sand Dunes (from USGS MF-2089)",
+   "citation": "National Park Service Geologic Resources Inventory, Digital Geologic-GIS Map of the Medano Pass Quadrangle and parts of the Liberty Quadrangle, Colorado (GRSA, MEPA), adapted from USGS MF-2089 (Johnson, Bruce and Lindsey 1989), https://irma.nps.gov/DataStore/Reference/Profile/2308411",
+   "licence": "Public domain (U.S. federal government work)",
+   "url": "https://irma.nps.gov/DataStore/DownloadFile/716187?Reference=2308411",
+   "file": "mepa_geology_gpkg.zip",
+   "member": "mepa_geology.gpkg",
+   "layer": "MEPA_Geologic_Attitude_Observation_Localities",
+   "scale": 24000,
+   "bbox": [-105.59, 37.747, -105.372, 37.879]
+  },
+  {
+   "id": "usgs_ofr03_025",
+   "label": "USGS (Trimble and Machette 1979, greater Denver area; OFR 03-25)",
+   "citation": "Trimble, D.E., and Machette, M.N., 1979, Geologic map of the greater Denver area, Front Range urban corridor, Colorado, USGS Map I-856-H (1:100,000); bedding attitudes digitised as USGS Open-File Report 03-25, https://pubs.usgs.gov/of/2003/ofr-03-025/",
+   "licence": "Public domain (U.S. federal government work)",
+   "url": "https://pubs.usgs.gov/of/2003/ofr-03-025/downloads/ofr-03-025.zip",
+   "file": "ofr-03-025.zip",
+   "member": "ofr-03-025/shapefiles/denvdip.shp",
+   "srs": "EPSG:26713",
+   "scale": 100000,
+   "bbox": [-105.375, 39.375, -104.625, 40.0]
+  },
+  {
+   "id": "usgs_ofr03_024",
+   "label": "USGS (Colton 1978, Boulder–Fort Collins–Greeley area; OFR 03-24)",
+   "citation": "Colton, R.B., 1978, Geologic map of the Boulder–Fort Collins–Greeley area, Colorado, USGS Map I-855-G (1:100,000); bedding attitudes digitised as USGS Open-File Report 03-24, https://pubs.usgs.gov/of/2003/ofr-03-024/",
+   "licence": "Public domain (U.S. federal government work)",
+   "url": "https://pubs.usgs.gov/of/2003/ofr-03-024/downloads/ofr-03-024.zip",
+   "file": "ofr-03-024.zip",
+   "member": "ofr-03-024/shapefiles/bouldip.shp",
+   "srs": "EPSG:26713",
+   "scale": 100000,
+   "bbox": [-105.375, 40.0, -104.625, 40.625]
+  }
+ ]
+}

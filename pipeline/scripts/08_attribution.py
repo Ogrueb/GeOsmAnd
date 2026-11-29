@@ -77,6 +77,8 @@ if "--strike-dip" in FLAGS:
                 flagged.append((f"Strike and dip from {clean(src.get('title'))} (source_id {src['source_id']})", lic, f"{n:,} measurements"))
             extra.append(f"  - {clean(src.get('title'))} ({src['label'].replace(', via Macrostrat (CC BY 4.0)', '')}; Macrostrat source_id {src['source_id']}). "
                          f"{clean(src.get('url'))} ({n:,} measurements; Macrostrat map points, CC BY 4.0; original: {lic['licence']})")
+        elif src.get("citation"):
+            extra.append(f"  - {clean(src['citation'])} ({n:,} measurements; {clean(src.get('licence') or 'licence not given')})")
         else:
             extra.append("  - Horton, J.D., and Caine, J.S. (2019), Structural geologic orientation data for "
                          "primarily Proterozoic aged rocks, eastern-central Rocky Mountain Front Range, Colorado, "
