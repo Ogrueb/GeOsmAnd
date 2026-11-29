@@ -3,7 +3,8 @@
 contributed polygons, with the number of units each supplied.
 
 Usage: 08_attribution.py work/<name>/sources_kept.json out/<name>/ATTRIBUTION.md [--qfaults] [--fossils] [--strat] [--mines]
-       [--strike-dip out/<name>/strike_dip_report.json] [--refimages catalogue.csv]
+       [--strike-dip out/<name>/strike_dip_report.json] [--ages out/<name>/ages_report.json]
+       [--refimages catalogue.csv]
 The flags add the credit for each optional layer that went into the build.
 Each source map gets its licence status from ../licences.json; a source_id that
 file doesn't list is reported as "not yet checked". A "Licence status" section at
@@ -83,6 +84,14 @@ if "--strike-dip" in FLAGS:
             extra.append("  - Horton, J.D., and Caine, J.S. (2019), Structural geologic orientation data for "
                          "primarily Proterozoic aged rocks, eastern-central Rocky Mountain Front Range, Colorado, "
                          f"USGS data release, https://doi.org/10.5066/P96RZ6H8 (public domain; {n:,} measurements)")
+if "--ages" in FLAGS:
+    ag = json.load(open(sys.argv[sys.argv.index("--ages") + 1]))
+    extra.append(f"- **Measured ages (measured-ages add-on file), {ag['samples']:,} dated samples at {ag['points']:,} "
+                 "locations:** Hillenbrand, I.W., Thomson, K.D., Morgan, L.E., and others (2024, ver. 4.0 May 2025), "
+                 "USGS Geochron: A database of geochronological and thermochronological dates and data, USGS data "
+                 "release, https://doi.org/10.5066/P9RZNPIF (public domain). Each sample's card names the "
+                 f"publication its age comes from ({ag.get('references', 0):,} publications)."
+                 + (f" Rock units missing from a record are named from {ag['unit_fill_source']}." if ag.get("unit_fill_source") else ""))
 if "--refimages" in FLAGS:
     rows_i = [r for r in csv.DictReader(open(sys.argv[sys.argv.index("--refimages") + 1])) if r.get("tier") != "1"]
     extra.append(f"- **Reference pictures (reference-points .osf), {len(rows_i)} sourced images** "

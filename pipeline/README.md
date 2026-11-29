@@ -84,6 +84,7 @@ it are left out (see "Clipping to the state border" below). `boulder` and
 * `<Name>_2.obf`: the map.
 * `<Name>_mines_2.obf`: the mines add-on (see "Extra layers").
 * `<Name>_strike_dip_2.obf`: the strike-and-dip add-on (see "Extra layers").
+* `<Name>_ages_2.obf`: the measured-ages add-on (see "Extra layers").
 * `geology.render.xml`: the field style (milestone 3).
 * `ATTRIBUTION.md`: the Macrostrat citation and every source map used, with
   the number of units each supplied. Keep it with the OBF when you share it.
@@ -204,6 +205,7 @@ Set `MACROSTRAT_API` or `MACROSTRAT_TILES` to point at a mirror.
 | Macrostrat stratigraphic columns (CC BY 4.0) | "Above: ... \| Below: ... \| Thickness: ..." parts on the tap card of sedimentary units, matched by formation name to Macrostrat's regional column, with a note that the order is regional, not measured at that spot. A break of more than 1 Myr shows as "a gap in the record". Colorado: 19 columns, 7,870 polygons, 77% of the area of named sedimentary units | `--no-strat` | about +1.5 MB in the main file (59.4 to 60.8 MB on 29 Nov 2026) |
 | USGS topo mine symbols (USMIN) + MRDS mineral sites (public domain) | a separate add-on file `<Name>_mines_2.obf`: adit, shaft, mine, pit, prospect and dump symbols from z13 to z15, minerals on tap, and "Old mine opening: unstable ground and bad air. Do not enter." on every adit and shaft | `--no-mines` | 29.6 MB add-on |
 | Strike and dip: USGS Front Range orientations (Horton and Caine 2019, public domain) + Macrostrat map points (CC BY 4.0) | a separate add-on file `<Name>_strike_dip_2.obf`: bedding, overturned bedding, foliation, vertical and horizontal symbols, pre-rotated, from z15, dip numbers from z17, the record on tap. Colorado: 23,192 measurements, 1,484 bedding and 90 overturned | `--no-strike-dip` | 7.5 MB add-on |
+| Measured ages: USGS Geochron ver. 4.0 (public domain) | a separate add-on file `<Name>_ages_2.obf`: one point per dated-sample location, a clock on a dot coloured by the kind of age from z12, the age ("1.71 Ga") from z13, and on tap the age, method, rock, publication and sample. Colorado: 1,902 samples at 1,542 points | `--no-ages` | 2.5 MB add-on (0.9 MB zipped) |
 
 Colorado on 23 Nov 2026: main file 77.8 MB (74.7 MB without faults and
 fossils) and mines add-on 29.6 MB.
@@ -222,6 +224,10 @@ carries on without the add-on. Strike and dip fetches Macrostrat's map points
 itself; the USGS Front Range file (sciencebase.gov, often blocked) is passed
 with `--orientations-csv Structural_Orientations_CSV.zip` and without it the
 add-on has the Macrostrat points only. See `strikedip/README.md`.
+Measured ages need the USGS Geochron CSV files, downloaded in a browser
+(ScienceBase answers scripts with a browser check) and passed with
+`--geochron DIR_OR_ZIP`; without them the build warns and carries on without
+the add-on. See `geochron/README.md`.
 
 ## Release files and reference points
 

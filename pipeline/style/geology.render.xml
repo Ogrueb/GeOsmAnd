@@ -36,6 +36,8 @@
 		type="boolean" possibleValues="" category="hide"/>
 	<renderingProperty attr="hideStrikeDip" name="Hide strike and dip" description="Hide strike-and-dip symbols (bedding and foliation measurements)"
 		type="boolean" possibleValues="" category="hide"/>
+	<renderingProperty attr="hideDatedSamples" name="Hide dated samples" description="Hide measured rock ages (USGS Geochron samples, measured ages add-on map)"
+		type="boolean" possibleValues="" category="hide"/>
 
 	<order>
 		<switch area="true" point="false" objectType="3">
@@ -1241,6 +1243,11 @@
 			<case tag="geological" value="outcrop" additional="geology:orientation=horizontal" disable="true"/>
 			<case tag="geological" value="outcrop" additional="geology:orientation=foliation" disable="true"/>
 			<case tag="geological" value="outcrop" additional="geology:orientation=strike_only" disable="true"/>
+			<case tag="geological" value="outcrop" additional="geochron:kind=formation" disable="true"/>
+			<case tag="geological" value="outcrop" additional="geochron:kind=metamorphic" disable="true"/>
+			<case tag="geological" value="outcrop" additional="geochron:kind=cooling" disable="true"/>
+			<case tag="geological" value="outcrop" additional="geochron:kind=depositional" disable="true"/>
+			<case tag="geological" value="outcrop" additional="geochron:kind=other" disable="true"/>
 			<case tag="geological" value="outcrop" additional="geology:class=igneous" disable="true"/>
 			<case tag="geological" value="outcrop" additional="geology:class=metamorphic" disable="true"/>
 			<case tag="geological" value="outcrop" additional="geology:class=sedimentary" disable="true"/>
@@ -1256,6 +1263,11 @@
 			<case tag="geological" value="outcrop" additional="geology:orientation=horizontal" disable="true"/>
 			<case tag="geological" value="outcrop" additional="geology:orientation=foliation" disable="true"/>
 			<case tag="geological" value="outcrop" additional="geology:orientation=strike_only" disable="true"/>
+			<case tag="geological" value="outcrop" additional="geochron:kind=formation" disable="true"/>
+			<case tag="geological" value="outcrop" additional="geochron:kind=metamorphic" disable="true"/>
+			<case tag="geological" value="outcrop" additional="geochron:kind=cooling" disable="true"/>
+			<case tag="geological" value="outcrop" additional="geochron:kind=depositional" disable="true"/>
+			<case tag="geological" value="outcrop" additional="geochron:kind=other" disable="true"/>
 			<case tag="geological" value="outcrop" additional="geology:class=igneous" disable="true"/>
 			<case tag="geological" value="outcrop" additional="geology:class=metamorphic" disable="true"/>
 			<case tag="geological" value="outcrop" additional="geology:class=sedimentary" disable="true"/>
@@ -1278,6 +1290,23 @@
 		<switch hideStrikeDip="true">
 			<case tag="geology" value="dip_point" disable="true"/>
 		</switch>
+		<!-- measured ages add-on: a clock on a dot coloured by the kind of age
+		     (formation, metamorphic, cooling, maximum depositional, other) from
+		     z12, the age as a label from z13. The point is an outcrop POI, so a
+		     tap opens its card; the stock outcrop icon is turned off above. -->
+		<switch hideDatedSamples="false">
+			<switch minzoom="12" tag="geology" value="dated_sample" icon="craft_clockmaker" iconVisibleSize="16" iconOrder="150">
+				<apply_if minzoom="14" iconVisibleSize="20"/>
+				<case additional="geochron:kind=formation" shield="red_round_shield"/>
+				<case additional="geochron:kind=metamorphic" shield="purple_round_shield"/>
+				<case additional="geochron:kind=cooling" shield="darkcyan_round_shield"/>
+				<case additional="geochron:kind=depositional" shield="orange_round_shield"/>
+				<case additional="geochron:kind=other" shield="gray_round_shield"/>
+			</switch>
+		</switch>
+		<switch hideDatedSamples="true">
+			<case tag="geology" value="dated_sample" disable="true"/>
+		</switch>
 	</point>
 
 	<text>
@@ -1298,6 +1327,18 @@
 		<switch hideStrikeDip="true">
 			<case tag="geology" value="dip_label" disable="true"/>
 			<case tag="geology" value="dip_point" disable="true"/>
+		</switch>
+		<!-- measured ages: "1.71 Ga" under the icon from z13, in the colour of its kind;
+		     the card title (name) is not drawn -->
+		<switch hideDatedSamples="true">
+			<case tag="geology" value="dated_sample" disable="true"/>
+		</switch>
+		<switch minzoom="13" tag="geology" value="dated_sample">
+			<case additional="geochron:kind=formation" nameTag="geochron:label" textSize="10" textColor="#B71C1C" textHaloRadius="2" textHaloColor="#E6FFFFFF" textDy="11" textOrder="150" textMinDistance="20"/>
+			<case additional="geochron:kind=metamorphic" nameTag="geochron:label" textSize="10" textColor="#6A1B9A" textHaloRadius="2" textHaloColor="#E6FFFFFF" textDy="11" textOrder="150" textMinDistance="20"/>
+			<case additional="geochron:kind=cooling" nameTag="geochron:label" textSize="10" textColor="#00695C" textHaloRadius="2" textHaloColor="#E6FFFFFF" textDy="11" textOrder="150" textMinDistance="20"/>
+			<case additional="geochron:kind=depositional" nameTag="geochron:label" textSize="10" textColor="#BF4A00" textHaloRadius="2" textHaloColor="#E6FFFFFF" textDy="11" textOrder="150" textMinDistance="20"/>
+			<case additional="geochron:kind=other" nameTag="geochron:label" textSize="10" textColor="#555555" textHaloRadius="2" textHaloColor="#E6FFFFFF" textDy="11" textOrder="150" textMinDistance="20"/>
 		</switch>
 		<!-- mines: the name once, from our symbol; the stock objects' names are off.
 		     Every text rule names its tag (nameTag): a rule without one is tried
@@ -1422,7 +1463,13 @@
 			<case tag="geological" value="outcrop" additional="geology:orientation=horizontal" disable="true"/>
 			<case tag="geological" value="outcrop" additional="geology:orientation=foliation" disable="true"/>
 			<case tag="geological" value="outcrop" additional="geology:orientation=strike_only" disable="true"/>
+			<case tag="geological" value="outcrop" additional="geochron:kind=formation" disable="true"/>
+			<case tag="geological" value="outcrop" additional="geochron:kind=metamorphic" disable="true"/>
+			<case tag="geological" value="outcrop" additional="geochron:kind=cooling" disable="true"/>
+			<case tag="geological" value="outcrop" additional="geochron:kind=depositional" disable="true"/>
+			<case tag="geological" value="outcrop" additional="geochron:kind=other" disable="true"/>
 			<case tag="geology" value="fault_point" disable="true"/>
+			<case tag="geology" value="dated_sample" disable="true"/>
 			<case tag="geological" value="outcrop" additional="geology:class=igneous" disable="true"/>
 			<case tag="geological" value="outcrop" additional="geology:class=metamorphic" disable="true"/>
 			<case tag="geological" value="outcrop" additional="geology:class=sedimentary" disable="true"/>

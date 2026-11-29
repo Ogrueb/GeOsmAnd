@@ -1,0 +1,17 @@
+	<!-- Measured ages add-on (geochron/prepare_geochron.py): one point per sample
+	     location from USGS Geochron, with an age label and a tap card.
+	     Built into the separate <Name>_ages_2.obf. Each point is also
+	     geological=outcrop (stock tag, already in OsmAnd's rendering_types.xml)
+	     so it is in the POI index and taps open its card; the style hides the
+	     stock outcrop icon on these. -->
+	<category name="geology_geochron">
+		<type tag="geology" value="dated_sample" minzoom="11" />
+		<type tag="geochron:kind" value="formation" additional="true" minzoom="11" />
+		<type tag="geochron:kind" value="metamorphic" additional="true" minzoom="11" />
+		<type tag="geochron:kind" value="cooling" additional="true" minzoom="11" />
+		<type tag="geochron:kind" value="depositional" additional="true" minzoom="11" />
+		<type tag="geochron:kind" value="other" additional="true" minzoom="11" />
+		<type tag="geochron:label" additional="text" minzoom="11" order="72" />
+		<type tag="geochron:age_ma" additional="text" minzoom="11" order="73" />
+		<type tag="geochron:n" additional="text" minzoom="11" order="74" />
+	</category>
