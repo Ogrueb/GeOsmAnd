@@ -8,7 +8,8 @@ Lines (kind=fault|fold|dike)-> geology=fault|fold|dike, geology:fold,
 Points (kind=unit_point)    -> geology=unit_point + the same attributes (only
                                with POINTS=1). With POI_FALLBACK on they also
                                get geological=outcrop, so stock OsmAnd indexes
-                               them as POIs. Env GEOLOGY_POI_FALLBACK=0 turns
+                               them as POIs (POI index only: 06_build_obf.sh
+                               keeps the tag out of the map section). Env GEOLOGY_POI_FALLBACK=0 turns
                                that off.
 Tags shared with the field style: geology:class, geology:fill, geology:label.
 """

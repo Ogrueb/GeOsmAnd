@@ -25,8 +25,9 @@ class StrikeDipTranslation(ogr2osm.TranslationBase):
         if kind == "dip_point":
             # also a POI (OsmAndMapCreator indexes geological=outcrop): across the
             # phone rounds OsmAnd opened cards for POIs and area names, never for
-            # plain map points or line labels. The style hides the stock outcrop
-            # icon on these and draws its own dot and dip label.
+            # plain map points or line labels. 06_build_obf.sh keeps this tag out
+            # of the map section (POI_ONLY_TAGS), so other styles draw nothing
+            # here; the geology style draws its own dot and dip label.
             t["geological"] = "outcrop"
         if kind in ("dip_triangle", "orientation"):
             t["area"] = "yes"

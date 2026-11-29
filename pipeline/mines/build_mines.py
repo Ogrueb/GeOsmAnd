@@ -97,7 +97,8 @@ def main():
                 if f.endswith(".obf") and f.lower().startswith(name.lower()):
                     os.remove(os.path.join(out, f))
             run("OBF (mines only)", ["bash", f"{tmp}/scripts/06_build_obf.sh", osm, out + "/"],
-                dict(os.environ, INDEX_POI="true"))
+                # POI_ONLY_TAGS empty: mines stay visible in stock styles (decided 29 Nov 2026)
+                dict(os.environ, INDEX_POI="true", POI_ONLY_TAGS=""))
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
         for f in os.listdir(out):

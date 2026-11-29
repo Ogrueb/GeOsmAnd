@@ -13,10 +13,22 @@ WORK=$(mktemp -d)
 mkdir -p "$WORK/osm" "$WORK/gen" "$OUTDIR"
 # 1. rendering types
 unzip -p "$MC/lib/OsmAnd-java-master-snapshot.jar" net/osmand/osm/rendering_types.xml > "$WORK/stock.xml"
+#    POI_ONLY_TAGS: stock tags that stay in the POI index (so a tap opens the card)
+#    but are left out of the map section (map="false"), so stock styles draw
+#    nothing for our points: with the geology style off, the add-on maps stay
+#    invisible. Our own geology=* main tags still carry the points for the style.
+#    The mines add-on sets it empty: stock styles keep drawing its mines (by choice).
+POI_ONLY_TAGS=${POI_ONLY_TAGS-geological=outcrop} \
 python3 - "$WORK/stock.xml" "$ROOT/osmand/geology_rendering_types.xml" "$WORK/rendering_types.xml" <<'PY'
-import sys
+import os, re, sys
 stock, cat, out = sys.argv[1:]
 s = open(stock, encoding="utf-8").read(); c = open(cat, encoding="utf-8").read()
+for tv in os.environ.get("POI_ONLY_TAGS", "").split():
+    k, v = tv.split("=", 1)
+    pat = re.compile(r'(<type tag="%s" value="%s")(?![^>]*\bmap=)' % (re.escape(k), re.escape(v)))
+    s, n = pat.subn(r'\1 map="false"', s)
+    if n != 1:
+        sys.exit(f"POI_ONLY_TAGS: {tv} matched {n} stock types (expected 1)")
 i = s.rindex("</osmand_types>")
 open(out, "w", encoding="utf-8").write(s[:i] + c + "\n" + s[i:])
 PY
