@@ -55,6 +55,20 @@ fault_outcrop_off = '\t\t\t<case tag="geological" value="outcrop" additional="ge
 young_marks = "".join(
     f'\t\t\t<case minzoom="13" additional="fault:activity={x}" icon="outcrop" shield="red_round_shield" iconOrder="150" iconVisibleSize="14">\n'
     f'\t\t\t\t<apply_if minzoom="15" iconVisibleSize="18"/>\n\t\t\t</case>\n' for x in FAULT_ACT)
+# measured-ages points (<Name>_ages_2.obf) are outcrop POIs too; the stock icon is off
+AGE_KINDS = {   # geochron:kind: shield, label colour
+    "formation": ("red_round_shield", "#B71C1C"),
+    "metamorphic": ("purple_round_shield", "#6A1B9A"),
+    "cooling": ("darkcyan_round_shield", "#00695C"),
+    "depositional": ("orange_round_shield", "#BF4A00"),
+    "other": ("gray_round_shield", "#555555"),
+}
+age_outcrop_off = "".join(f'\t\t\t<case tag="geological" value="outcrop" additional="geochron:kind={x}" disable="true"/>\n'
+                          for x in AGE_KINDS)
+age_icons = "".join(f'\t\t\t\t<case additional="geochron:kind={k}" shield="{sh}"/>\n' for k, (sh, _) in AGE_KINDS.items())
+age_labels = "".join(f'\t\t\t<case additional="geochron:kind={k}" nameTag="geochron:label" textSize="10" textColor="{c}" '
+                     f'textHaloRadius="2" textHaloColor="#E6FFFFFF" textDy="11" textOrder="150" textMinDistance="20"/>\n'
+                     for k, (_, c) in AGE_KINDS.items())
 hide_outcrop = "".join(f'\t\t\t<case tag="geological" value="outcrop" additional="geology:class={c}" disable="true"/>\n'
                        for c in CLASSES)
 
@@ -95,6 +109,8 @@ print(f'''<?xml version="1.0" encoding="utf-8"?>
 	<renderingProperty attr="hideMineProspects" name="Hide prospect pits" description="Hide the small prospect pits and mineral occurrences, keep adits, shafts and mines"
 		type="boolean" possibleValues="" category="hide"/>
 	<renderingProperty attr="hideStrikeDip" name="Hide strike and dip" description="Hide strike-and-dip symbols (bedding and foliation measurements)"
+		type="boolean" possibleValues="" category="hide"/>
+	<renderingProperty attr="hideDatedSamples" name="Hide dated samples" description="Hide measured rock ages (USGS Geochron samples, measured ages add-on map)"
 		type="boolean" possibleValues="" category="hide"/>
 
 	<order>
@@ -260,10 +276,10 @@ print(f'''<?xml version="1.0" encoding="utf-8"?>
 			<case minzoom="15" icon="outcrop" shield="gray_round_shield" iconVisibleSize="16" iconOrder="160"/>
 		</switch>
 		<switch geologyMarkers="false">
-{fault_outcrop_off}{dip_outcrop_off}{hide_outcrop}			<case tag="geology" value="unit_point" disable="true"/>
+{fault_outcrop_off}{dip_outcrop_off}{age_outcrop_off}{hide_outcrop}			<case tag="geology" value="unit_point" disable="true"/>
 		</switch>
 		<switch geologyMarkers="true">
-{fault_outcrop_off}{dip_outcrop_off}{hide_outcrop}			<case minzoom="15" tag="geology" value="unit_point" icon="outcrop" iconVisibleSize="16" iconOrder="220"/>
+{fault_outcrop_off}{dip_outcrop_off}{age_outcrop_off}{hide_outcrop}			<case minzoom="15" tag="geology" value="unit_point" icon="outcrop" iconVisibleSize="16" iconOrder="220"/>
 		</switch>
 		<!-- strike and dip: a small dot at each measurement. It is what makes the
 		     measurement tappable (OsmAnd opens a card only from a drawn icon or
@@ -279,6 +295,18 @@ print(f'''<?xml version="1.0" encoding="utf-8"?>
 		</switch>
 		<switch hideStrikeDip="true">
 			<case tag="geology" value="dip_point" disable="true"/>
+		</switch>
+		<!-- measured ages add-on: a clock on a dot coloured by the kind of age
+		     (formation, metamorphic, cooling, maximum depositional, other) from
+		     z12, the age as a label from z13. The point is an outcrop POI, so a
+		     tap opens its card; the stock outcrop icon is turned off above. -->
+		<switch hideDatedSamples="false">
+			<switch minzoom="12" tag="geology" value="dated_sample" icon="craft_clockmaker" iconVisibleSize="16" iconOrder="150">
+				<apply_if minzoom="14" iconVisibleSize="20"/>
+{age_icons}			</switch>
+		</switch>
+		<switch hideDatedSamples="true">
+			<case tag="geology" value="dated_sample" disable="true"/>
 		</switch>
 	</point>
 
@@ -301,6 +329,13 @@ print(f'''<?xml version="1.0" encoding="utf-8"?>
 			<case tag="geology" value="dip_label" disable="true"/>
 			<case tag="geology" value="dip_point" disable="true"/>
 		</switch>
+		<!-- measured ages: "1.71 Ga" under the icon from z13, in the colour of its kind;
+		     the card title (name) is not drawn -->
+		<switch hideDatedSamples="true">
+			<case tag="geology" value="dated_sample" disable="true"/>
+		</switch>
+		<switch minzoom="13" tag="geology" value="dated_sample">
+{age_labels}		</switch>
 		<!-- mines: the name once, from our symbol; the stock objects' names are off.
 		     Every text rule names its tag (nameTag): a rule without one is tried
 		     on every text tag, which drew descriptions and "mine_dump" in v09 -->
@@ -327,7 +362,8 @@ print(f'''<?xml version="1.0" encoding="utf-8"?>
 		<case tag="geology" value="orientation" disable="true"/>
 		<!-- the unit point's name is already on the polygon label -->
 		<switch>
-{fault_outcrop_off}{dip_outcrop_off}			<case tag="geology" value="fault_point" disable="true"/>
+{fault_outcrop_off}{dip_outcrop_off}{age_outcrop_off}			<case tag="geology" value="fault_point" disable="true"/>
+			<case tag="geology" value="dated_sample" disable="true"/>
 {hide_outcrop}			<case tag="geology" value="unit_point" disable="true"/>
 			<case tag="geology" value="fault" disable="true"/>
 			<case tag="geology" value="dike" disable="true"/>

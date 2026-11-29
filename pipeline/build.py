@@ -97,6 +97,10 @@ def main():
                          "and foliation from Macrostrat map points and the USGS Front Range release)")
     ap.add_argument("--orientations-csv", help="Structural_Orientations_CSV.zip you downloaded (Horton and "
                     "Caine 2019, USGS; 19,033 Front Range measurements); see strikedip/build_strikedip.py")
+    ap.add_argument("--no-ages", action="store_true",
+                    help="skip the measured-ages add-on file (<Name>_ages_2.obf: dated samples from USGS Geochron)")
+    ap.add_argument("--geochron", help="folder or zip with the USGS Geochron CSV files you downloaded "
+                    "(ver. 4.0, doi:10.5066/P9RZNPIF); see geochron/README.md")
     ap.add_argument("--scales", default="large,medium",
                     help="Macrostrat map scales to fetch whole (default large,medium; 'medium' alone "
                          "gives a state-scale-only Lite map)")
@@ -235,7 +239,7 @@ def main():
             os.remove(os.path.join(out, f))
     run("6/8 build the OBF with OsmAndMapCreator", ["bash", f"{SCRIPTS}/06_build_obf.sh", f"{work}/{name}.osm", out + "/"])
     obf = next(os.path.join(out, f) for f in sorted(os.listdir(out))
-               if f.endswith(".obf") and "_mines" not in f.lower() and "_strike_dip" not in f.lower())
+               if f.endswith(".obf") and not any(x in f.lower() for x in ("_mines", "_strike_dip", "_ages")))
     # Mines go in a separate add-on file (<Name>_mines_2.obf, about 27 MB for
     # Colorado): many users want the geology without 47,000 mine points, and
     # the mines can be rebuilt or dropped without touching the main map.
@@ -269,6 +273,21 @@ def main():
         else:
             sd_obf = next((os.path.join(out, f) for f in sorted(os.listdir(out))
                            if f.endswith(".obf") and "_strike_dip" in f.lower()), None)
+    # Measured ages are a third add-on (<Name>_ages_2.obf, under 1 MB): one
+    # point per dated sample location, the rock unit named from units.gpkg.
+    ages_obf = None
+    if not a.no_ages:
+        agname = (key or "custom") + "_ages" if not a.name else name + "_ages"
+        r = subprocess.run(timed("ages addon", [py, f"{HERE}/geochron/build_geochron.py", "--bbox", *B, "--name", agname,
+                            "--data", ".", "--out", out, "--units", f"{work}/units.gpkg",
+                            *(["--outline", outline] if outline else []),
+                            *(["--geochron", a.geochron] if a.geochron else [])]))
+        if r.returncode:
+            print("WARNING: the measured-ages add-on was not built (see above). Pass --geochron with the "
+                  "downloaded files, or --no-ages. The geology map is unaffected.", file=sys.stderr)
+        else:
+            ages_obf = next((os.path.join(out, f) for f in sorted(os.listdir(out))
+                             if f.endswith(".obf") and "_ages" in f.lower()), None)
     with open(f"{out}/verify_report.txt", "w") as rep:
         print("\n== 7/8 check every unit is in the map", flush=True)
         r = subprocess.run(timed("7 verify", ["bash", f"{SCRIPTS}/07_verify_obf.sh", obf, f"{work}/units.gpkg"]),
@@ -291,12 +310,19 @@ def main():
                             f"{out}/strike_dip_report.json"], capture_output=True, text=True)
         open(f"{out}/verify_report.txt", "a").write("\n" + r.stdout)
         print(r.stdout, r.stderr[-2000:] if r.returncode else "")
+    if ages_obf:
+        print("\n== 7d/8 check every dated-sample point is in the ages add-on", flush=True)
+        r = subprocess.run(["bash", f"{SCRIPTS}/07d_verify_ages.sh", ages_obf,
+                            f"{out}/ages_report.json"], capture_output=True, text=True)
+        open(f"{out}/verify_report.txt", "a").write("\n" + r.stdout)
+        print(r.stdout, r.stderr[-2000:] if r.returncode else "")
     run("8/8 write attribution", [py, f"{SCRIPTS}/08_attribution.py", f"{work}/sources_kept.json",
                                   f"{out}/ATTRIBUTION.md",
                                   *(["--qfaults"] if not (a.no_lines or a.no_qfaults) else []),
                                   *(["--fossils"] if not a.no_fossils else []),
                                   *(["--mines"] if mines_obf else []),
-                                  *(["--strike-dip", f"{out}/strike_dip_report.json"] if sd_obf else [])])
+                                  *(["--strike-dip", f"{out}/strike_dip_report.json"] if sd_obf else []),
+                                  *(["--ages", f"{out}/ages_report.json"] if ages_obf else [])])
     shutil.copy(os.path.join(HERE, "style", "geology.render.xml"), out)
     for f in os.listdir(out):
         if f.endswith(".gen.log"):
@@ -307,10 +333,14 @@ def main():
             shutil.rmtree(f"work/{mname}", ignore_errors=True)
         if sd_obf:
             shutil.rmtree(f"work/{sdname}", ignore_errors=True)
+        if ages_obf:
+            shutil.rmtree(f"work/{agname}", ignore_errors=True)
     if mines_obf:
         print(f"Mines add-on: {os.path.abspath(mines_obf)} ({os.path.getsize(mines_obf) / 1e6:.1f} MB)")
     if sd_obf:
         print(f"Strike-and-dip add-on: {os.path.abspath(sd_obf)} ({os.path.getsize(sd_obf) / 1e6:.1f} MB)")
+    if ages_obf:
+        print(f"Measured-ages add-on: {os.path.abspath(ages_obf)} ({os.path.getsize(ages_obf) / 1e6:.1f} MB)")
     print(f"\nDone: {os.path.abspath(obf)} ({os.path.getsize(obf) / 1e6:.1f} MB)\n"
           f"Copy it and geology.render.xml to the phone and open them with OsmAnd.\n"
           f"Credit Macrostrat and the source maps in {out}/ATTRIBUTION.md when you share it.")

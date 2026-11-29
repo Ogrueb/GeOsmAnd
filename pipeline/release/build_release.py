@@ -5,13 +5,15 @@
 
   python3 build_release.py OUT_DIR --inputs BUILD_DIR [--style STYLE.render.xml]
 
-BUILD_DIR is a finished, clipped and licence-checked build: Colorado_{geology,mines,strike_dip}_2.obf,
+BUILD_DIR is a finished, clipped and licence-checked build: Colorado_{geology,mines,strike_dip}_2.obf
+(and Colorado_ages_2.obf when the build has the measured-ages add-on),
 its ATTRIBUTION.md, and refpoints/geology_refpoints_default.osf (from refimages/build.sh, then
 refimages/clip_osf.py). The style defaults to ../style/geology.render.xml. Writes:
   GeOsm_Colorado.osf                       thin plugin: style + icon + "GeOsm geology" download folder
   GeOsm_Colorado_geology.obf.zip           maps, each zip holding GeOsm_Colorado_<x>.obf
   GeOsm_Colorado_mines.obf.zip
   GeOsm_Colorado_strike_dip.obf.zip
+  GeOsm_Colorado_ages.obf.zip              (when the build has it)
   GeOsm_Colorado_reference_images.osf      reference points, default variant (3 tracks + pictures)
   GeOsm_geology.render.xml                 the style on its own (iOS / manual fallback)
   ATTRIBUTION.md, INSTALL.md, SHA256SUMS.txt
@@ -23,12 +25,15 @@ from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = {}           # filled in main() from --inputs
-LAYERS = ("geology", "mines", "strike_dip")
-TITLES = {"geology": "Colorado geology", "mines": "Colorado mines", "strike_dip": "Colorado strike and dip"}
+LAYERS = ("geology", "mines", "strike_dip", "ages")
+OPTIONAL = ("ages",)   # left out of the release when the build has no such file
+TITLES = {"geology": "Colorado geology", "mines": "Colorado mines", "strike_dip": "Colorado strike and dip",
+          "ages": "Colorado measured ages"}
 DESCS = {
     "geology": "Rock units, faults and fault markers, fossils per formation. Required for the others to make sense.",
     "mines": "Add-on: USGS mine and prospect symbols and MRDS mineral sites.",
     "strike_dip": "Add-on: strike and dip measurements (patchy coverage, public sources).",
+    "ages": "Add-on: measured rock ages (USGS Geochron), with method and publication for each sample.",
 }
 STYLE_SRC = os.path.join(HERE, "..", "style", "geology.render.xml")
 STYLE_NAME = "GeOsm_geology.render.xml"          # shown in OsmAnd as "GeOsm geology"
@@ -80,8 +85,10 @@ def plugin(out, style_path, maps, base_url, version):
         {"type": "PLUGIN", "pluginId": PLUGIN_ID, "version": version,
          "icon": {"": "@geosm_icon.png"}, "image": {"": "@geosm_image.png"},
          "name": {"": "GeOsm Colorado geology"},
-         "description": {"": "Geologic map of Colorado for OsmAnd: rock units, faults, mines and "
-                              "strike-and-dip measurements, drawn with the \"GeOsm geology\" map style. "
+         "description": {"": "Geologic map of Colorado for OsmAnd: rock units, faults, mines"
+                              + (", strike-and-dip measurements and measured rock ages" if "ages" in SRC
+                                 else " and strike-and-dip measurements")
+                              + ", drawn with the \"GeOsm geology\" map style. "
                               "Download the layers under Maps & Resources > Extra maps > GeOsm geology. "
                               "Data: U.S. Geological Survey, National Park Service, Macrostrat (CC BY 4.0) "
                               "and the Paleobiology Database; see ATTRIBUTION.md on the release page."}},
@@ -127,7 +134,11 @@ def main():
     ap.add_argument("--maps-from", help="dir holding the .obf.zip files (default OUT)")
     a = ap.parse_args()
     for key in LAYERS:
-        SRC[key] = os.path.join(a.inputs, f"Colorado_{key}_2.obf")
+        p = os.path.join(a.inputs, f"Colorado_{key}_2.obf")
+        if key in OPTIONAL and not os.path.exists(p):
+            print(f"no {os.path.basename(p)} in the build; the {key} layer is left out")
+            continue
+        SRC[key] = p
     refpts_src = os.path.join(a.inputs, "refpoints", "geology_refpoints_default.osf")
     attr_src = os.path.join(a.inputs, "ATTRIBUTION.md")
     base = a.base_url or f"https://github.com/{a.repo}/releases/download/{a.tag}"
