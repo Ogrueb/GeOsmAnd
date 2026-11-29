@@ -10,6 +10,8 @@ needs no Macrostrat polygon fetch. Inputs (see fetch_points.py):
     domain): 19,033 measurements from 24 Front Range maps. Pass --csv, or put
     the zip in raw/strikedip/.
   * Macrostrat map points (CC BY 4.0) for every source map touching the box.
+  * The point layers in strikedip/sources.json (USGS OFR 03-24 and 03-25
+    bedding, NPS GRI park attitude layers), downloaded on first use.
 Output in <out> (default out/<name>/):
   <Name>_2.obf               the add-on map (z15 and closer only)
   strike_dip_report.json     counts per source and symbol kind
@@ -36,7 +38,8 @@ def main():
     ap.add_argument("--bbox", nargs=4, type=float, metavar=("W", "S", "E", "N"))
     ap.add_argument("--name")
     ap.add_argument("--csv", help="Structural_Orientations_CSV.zip or Planar_Features.csv you downloaded")
-    ap.add_argument("--no-macrostrat", action="store_true", help="use only the CSV")
+    ap.add_argument("--no-macrostrat", action="store_true", help="leave out Macrostrat map points")
+    ap.add_argument("--no-local", action="store_true", help="leave out the sources.json point layers")
     ap.add_argument("--outline", help="keep only measurements inside this polygon (GeoJSON), e.g. the state's border")
     ap.add_argument("--data", default=".")
     ap.add_argument("--out", help="folder for the OBF and report (default out/<name>)")
@@ -62,14 +65,15 @@ def main():
         os.makedirs(d, exist_ok=True)
     B = [str(x) for x in bbox]
 
-    run("1/4 find inputs (Front Range CSV, Macrostrat map points)",
+    run("1/4 find inputs (Front Range CSV, sources.json layers, Macrostrat map points)",
         [py, f"{HERE}/fetch_points.py", "--bbox", *B, "--cache", "raw/strikedip",
-         *(["--csv", csv] if csv else []), *(["--no-macrostrat"] if a.no_macrostrat else [])])
+         *(["--csv", csv] if csv else []), *(["--no-macrostrat"] if a.no_macrostrat else []),
+         *(["--no-local"] if a.no_local else [])])
     inputs = json.load(open("raw/strikedip/inputs.json"))
     run("2/4 build the symbols",
         [py, f"{HERE}/orientation.py", f"{wrk}/orientation.geojson", "--bbox", *B,
          "--report", f"{out}/strike_dip_report.json", *(["--outline", outline] if outline else []),
-         *[f"{i['label']}={i['path']}" for i in inputs]])
+         "@raw/strikedip/inputs.json"])
     rep = json.load(open(f"{out}/strike_dip_report.json"))
     # a source whose measurements all lie outside the outline is not in the file, so not credited
     rep["sources"] = [i for i in inputs

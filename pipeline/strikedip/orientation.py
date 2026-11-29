@@ -26,7 +26,14 @@ Input: any mix of
   * GeMS databases (.gdb, .gpkg) or shapefiles with an OrientationPoints layer,
   * CSV releases such as Horton and Caine 2019 (Planar_Features.csv),
   * Macrostrat map-point responses (.json from /geologic_units/map/points,
-    saved by fetch_points.py; CC BY 4.0).
+    saved by fetch_points.py; CC BY 4.0),
+  * NPS Geologic Resources Inventory attitude layers (*_Geologic_Attitude_
+    Observation_Localities: Feature_Type, Strike_Trend, Dip_Plunge, Source_Map)
+    and USGS ARC/INFO-era point layers (PTTYPE, STRIKE, DIP), also inside a
+    zip as /vsizip/... paths.
+A source given as @inputs.json (written by fetch_points.py) expands to all of
+its entries; an entry may set layer, srs (for files without a .prj) and
+skip_source_maps.
 Where two sources hold the same measurement (within DEDUP_M metres, strike
 and dip within 10 degrees), the one listed first wins; list the source with
 richer records (unit names) first.
@@ -69,7 +76,7 @@ def classify(t):
     if not (fol or bed):
         return None
     what = "Foliation" if fol else "Bedding"
-    if "dip unknown" in t:
+    if "dip unknown" in t or "unspecified" in t:
         return "strike_only", what + " (dip not given)"
     if "overturn" in t:
         return "overturned", "Overturned bedding"
@@ -159,9 +166,11 @@ def macrostrat_rows(path):
                "ref": f"macrostrat:{p.get('point_id')}", "dipdir": p.get("dip_dir")}
 
 
-def records(path):
+def records(path, opts=None):
     """Yield dicts with lon, lat, type, strike, dip, unit, quad from a GeMS
-    database / shapefile (OrientationPoints) or a CSV release."""
+    database / shapefile (OrientationPoints), an NPS GRI attitude layer,
+    a CSV release or a Macrostrat response. opts: layer, srs, skip_source_maps."""
+    opts = opts or {}
     if path.lower().endswith(".json"):
         yield from macrostrat_rows(path)
         return
@@ -174,22 +183,36 @@ def records(path):
     wgs = osr.SpatialReference(); wgs.ImportFromEPSG(4326)
     wgs.SetAxisMappingStrategy(osr.OAMS_TRADITIONAL_GIS_ORDER)
     ds = ogr.Open(path)
-    lyr = next((ds.GetLayerByIndex(i) for i in range(ds.GetLayerCount())
-                if "orientationpoints" in ds.GetLayerByIndex(i).GetName().lower().replace("_", "")), ds.GetLayerByIndex(0))
-    srs = lyr.GetSpatialRef()
+    if ds is None:
+        sys.exit(f"cannot open {path}")
+    names = [ds.GetLayerByIndex(i).GetName() for i in range(ds.GetLayerCount())]
+    want = opts.get("layer") or next((nm for nm in names if any(k in nm.lower().replace("_", "")
+                                      for k in ("orientationpoints", "attitudeobservation"))), names[0])
+    lyr = ds.GetLayerByName(want)
+    if opts.get("srs"):
+        srs = osr.SpatialReference(); srs.SetFromUserInput(opts["srs"])
+    else:
+        srs = lyr.GetSpatialRef()
     if srs:
         srs.SetAxisMappingStrategy(osr.OAMS_TRADITIONAL_GIS_ORDER)
     tr = osr.CoordinateTransformation(srs, wgs) if srs else None
+    skip = tuple(opts.get("skip_source_maps") or ())
     for f in lyr:
+        submap = field(f, ["Source_Map"])
+        if skip and submap and str(submap).startswith(skip):
+            continue
         g = f.GetGeometryRef()
         if g is None:
             continue
         g = g.Clone()
         if tr:
             g.Transform(tr)
-        yield {"lon": g.GetX(), "lat": g.GetY(), "type": field(f, ["Type", "Str_Type"]),
-               "strike": field(f, ["Azimuth", "Strike"]), "dip": field(f, ["Inclination", "Dip"]),
-               "unit": field(f, ["MapUnit", "Unit_Name"]), "quad": None,
+        dip = field(f, ["Inclination", "Dip", "Dip_Plunge"])
+        if dip is not None and float(dip) > 90:
+            dip = None       # GRI writes 99 for "dip amount unspecified"
+        yield {"lon": g.GetX(), "lat": g.GetY(), "type": field(f, ["Type", "Str_Type", "PTTYPE", "Feature_Type"]),
+               "strike": field(f, ["Azimuth", "Strike", "Strike_Trend"]), "dip": dip,
+               "unit": field(f, ["MapUnit", "Unit_Name"]), "quad": None, "map": submap,
                "ref": field(f, ["OrientationPoints_ID", "OBJECTID"]), "dipdir": field(f, ["DipDirection", "DIPDIR"])}
 
 
@@ -224,16 +247,24 @@ def main():
                         return True
         return False
 
+    todo = []
     for s in a.sources:
-        label, path = s.split("=", 1) if "=" in s else (path_name(s), s)
+        if s.startswith("@"):
+            todo += [(i["label"], i["path"], i) for i in json.load(open(s[1:]))]
+        else:
+            label, path = s.split("=", 1) if "=" in s else (path_name(s), s)
+            todo.append((label, path, {}))
+    for label, path, opts in todo:
         sc = per_src.setdefault(label, Counter())
         mine = []
-        for r in records(path):
+        for r in records(path, opts):
             if a.bbox and not (a.bbox[0] <= r["lon"] <= a.bbox[2] and a.bbox[1] <= r["lat"] <= a.bbox[3]):
                 continue
             if inside and not inside(r["lon"], r["lat"]):
                 stats["outside outline"] += 1; outside[label] += 1; continue
             c = classify(r["type"])
+            if c is not None and c[0] == "horizontal" and r["strike"] in (None, ""):
+                r["strike"] = 0      # a horizontal bed has no strike; the cross ignores it
             if c is None or r["strike"] in (None, ""):
                 stats["skipped " + (r["type"] or "?").strip()] += 1; sc["skipped"] += 1; continue
             kind, nice = c
@@ -260,7 +291,7 @@ def main():
             else:
                 name, lab = f"{nice}, dip {dip:.0f}° {card(dipdir)}", f"{dip:.0f}°"
                 desc = f"Strike {az:.0f}°, dip {dip:.0f}° toward {dipdir:.0f}° ({card(dipdir)})"
-            src = f"{r['quad']} quad, " if r["quad"] else ""
+            src = f"{r['quad']} quad, " if r["quad"] else (f"{r['map']}, " if r.get("map") else "")
             parts = [desc] + ([f"in {r['unit']}"] if r["unit"] else []) + [f"from {src}{label}"]
             base = {"name": name, "descrip": "; ".join(parts), "orientation": kind, "source": label,
                     "strike": f"{az:.0f}", "dip": lab, "ref": str(r["ref"] or "")}

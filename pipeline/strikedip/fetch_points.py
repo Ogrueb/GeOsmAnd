@@ -15,6 +15,10 @@
    reachable from build machines, so download Structural_Orientations_CSV.zip
    in a browser and pass --csv (zip or Planar_Features.csv), or drop it in the
    cache folder. Points outside Colorado's Front Range simply don't occur.
+3. Downloadable point layers listed in sources.json (USGS open-file bedding
+   databases, NPS Geologic Resources Inventory attitude layers; all public
+   domain). Each one whose bbox touches the box is downloaded once into the
+   cache. 1:24,000 sources go before the Macrostrat maps, 1:100,000 after.
 
 Writes <cache>/inputs.json: [{"label", "path"}], the most detailed first
 (the CSV, which names the unit for each measurement, then Macrostrat maps
@@ -67,6 +71,44 @@ def find_csv(cache, given):
     return None
 
 
+def local_sources(cache, box, offline=False):
+    """Entries of sources.json whose bbox touches box, downloaded into cache.
+    Returns (detailed, coarse): scale <= 24000 and the rest."""
+    fn = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sources.json")
+    if not os.path.exists(fn):
+        return [], []
+    w, s, e, n = box
+    fine, coarse = [], []
+    for src in json.load(open(fn))["sources"]:
+        bw, bs, be, bn = src["bbox"]
+        if be < w or bw > e or bn < s or bs > n:
+            continue
+        path = os.path.join(cache, src["file"])
+        if not os.path.exists(path):
+            if offline:
+                print(f"{src['id']}: {src['file']} not in {cache}, skipped (no download with --no-download)", file=sys.stderr)
+                continue
+            try:
+                req = urllib.request.Request(src["url"], headers={"User-Agent": "geology-obf"})
+                with urllib.request.urlopen(req, timeout=600) as r, open(path + ".part", "wb") as out:
+                    out.write(r.read())
+                os.replace(path + ".part", path)
+            except Exception as ex:  # noqa: BLE001
+                print(f"{src['id']}: download failed ({ex}), skipped. Put {src['file']} from {src['url']} "
+                      f"in {cache} by hand.", file=sys.stderr)
+                continue
+        member = src.get("member")
+        gdal_path = f"/vsizip/{os.path.abspath(path)}/{member}" if member and path.endswith(".zip") else os.path.abspath(path)
+        entry = {"label": src["label"], "path": gdal_path, "citation": src.get("citation"),
+                 "licence": src.get("licence"), "source": src["id"]}
+        for k in ("layer", "srs", "skip_source_maps"):
+            if src.get(k):
+                entry[k] = src[k]
+        (fine if src.get("scale", 100000) <= 24000 else coarse).append(entry)
+        print(f"{src['id']}: {src['file']}")
+    return fine, coarse
+
+
 def unclear_sources(path=None):
     """Source_ids whose licence status in licences.json is 'unclear' (no licence
     that allows redistributing a modified copy). They are left out of builds
@@ -84,6 +126,8 @@ def main():
     ap.add_argument("--cache", default="raw/strikedip")
     ap.add_argument("--csv", help="Structural_Orientations_CSV.zip or Planar_Features.csv (Horton and Caine 2019)")
     ap.add_argument("--no-macrostrat", action="store_true")
+    ap.add_argument("--no-local", action="store_true", help="leave out the point layers listed in sources.json")
+    ap.add_argument("--no-download", action="store_true", help="use sources.json files only if already in the cache")
     ap.add_argument("--pause", type=float, default=0.5)
     ap.add_argument("--allow-unclear", action="store_true",
                     help="keep source maps whose licence status in ../licences.json is 'unclear'")
@@ -99,6 +143,9 @@ def main():
         print(f"Front Range CSV: {csv}")
     else:
         print("Front Range CSV not given and not in the cache: skipped (see --csv)", file=sys.stderr)
+
+    fine, coarse = ([], []) if a.no_local else local_sources(a.cache, (w, s, e, n), a.no_download)
+    inputs += fine
 
     if not a.no_macrostrat:
         from osgeo import ogr
@@ -142,6 +189,7 @@ def main():
         if failed:
             print("Macrostrat point requests that failed (skipped): " +
                   "; ".join(f"source {sid}: {msg}" for sid, msg in failed), file=sys.stderr)
+    inputs += coarse
     json.dump(inputs, open(os.path.join(a.cache, "inputs.json"), "w"), indent=1, ensure_ascii=False)
     if not inputs:
         sys.exit("no strike-and-dip inputs for this box")
