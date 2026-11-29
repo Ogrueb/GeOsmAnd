@@ -32,7 +32,7 @@ TITLES = {"geology": "Colorado geology", "mines": "Colorado mines", "strike_dip"
 DESCS = {
     "geology": "Rock units, faults and fault markers, fossils per formation. Required for the others to make sense.",
     "mines": "Add-on: USGS mine and prospect symbols and MRDS mineral sites.",
-    "strike_dip": "Add-on: strike and dip measurements (patchy coverage, public sources).",
+    "strike_dip": "Add-on: strike and dip measurements from USGS and National Park Service maps.",
     "ages": "Add-on: measured rock ages (USGS Geochron), with method and publication for each sample.",
 }
 STYLE_SRC = os.path.join(HERE, "..", "style", "geology.render.xml")
@@ -130,6 +130,8 @@ def main():
     ap.add_argument("--repo", default="Ogrueb/GeOsmAnd")
     ap.add_argument("--base-url")
     ap.add_argument("--plugin-version", type=int, default=2)
+    ap.add_argument("--attr-extra", default=ATTR_EXTRA,
+                    help="credits inserted before the source-map list (default attribution_extra.md, v1 numbers; v1.1 uses attribution_extra_v1.1.md)")
     ap.add_argument("--plugin-only", action="store_true", help="only write GeOsm_Colorado.osf (maps must exist in OUT)")
     ap.add_argument("--maps-from", help="dir holding the .obf.zip files (default OUT)")
     a = ap.parse_args()
@@ -166,10 +168,10 @@ def main():
                     refpts_src, os.path.join(a.out, "GeOsm_Colorado_reference_images.osf")], check=True)
     # attribution: the clipped build's file plus strike-and-dip and reference-picture credits
     attr = open(attr_src).read()
-    extra = open(ATTR_EXTRA).read().rstrip("\n")
+    extra = open(a.attr_extra).read().rstrip("\n")
     anchor = "\n\n## Source maps"
     assert anchor in attr
-    if "ages" in SRC and "USGS Geochron" not in attr:
+    if "ages" in SRC and "USGS Geochron" not in attr + extra:
         # a build made before the ages add-on existed: credit it from the add-on's report
         rp = os.path.join(a.inputs, "ages_report.json")
         ag = json.load(open(rp)) if os.path.exists(rp) else {}
