@@ -172,6 +172,12 @@
    "status": "clear",
    "basis": "PBDB data service header: 'Data License: Creative Commons CC0' (checked 2026-11-26). No sites or coordinates are shipped."
   },
+  "macrostrat_columns": {
+   "what": "Stratigraphic order per formation on unit cards (03f)",
+   "licence": "CC BY 4.0",
+   "status": "clear",
+   "basis": "Macrostrat API v2 /columns and /units responses carry 'license: CC-BY 4.0' (checked 2026-11-29). Credit Macrostrat."
+  },
   "usmin": {
    "what": "Mine features, mines add-on",
    "licence": "Public domain (USGS)",

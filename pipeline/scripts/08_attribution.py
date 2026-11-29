@@ -2,7 +2,7 @@
 """Write ATTRIBUTION.md for a build: Macrostrat plus every source map that
 contributed polygons, with the number of units each supplied.
 
-Usage: 08_attribution.py work/<name>/sources_kept.json out/<name>/ATTRIBUTION.md [--qfaults] [--fossils] [--mines]
+Usage: 08_attribution.py work/<name>/sources_kept.json out/<name>/ATTRIBUTION.md [--qfaults] [--fossils] [--strat] [--mines]
        [--strike-dip out/<name>/strike_dip_report.json] [--refimages catalogue.csv]
 The flags add the credit for each optional layer that went into the build.
 Each source map gets its licence status from ../licences.json; a source_id that
@@ -53,6 +53,11 @@ if "--qfaults" in FLAGS:
 if "--fossils" in FLAGS:
     extra.append("- **Fossil summaries per formation:** Paleobiology Database (https://paleobiodb.org), CC0. "
                  "Summarised by formation across the region; no collection sites are included.")
+if "--strat" in FLAGS:
+    extra.append("- **Stratigraphic order on unit cards (unit above, unit below, thickness):** Macrostrat "
+                 "regional stratigraphic columns (https://macrostrat.org), CC BY 4.0, accessed "
+                 f"{datetime.date.today().isoformat()}. Regional summaries matched to map units by "
+                 "formation name, not measured at the outcrop.")
 if "--mines" in FLAGS:
     extra.append("- **Mine features (mines add-on file):** Horton, J.D., and San Juan, C.A. (2016, rev. 2023), "
                  "Prospect- and mine-related features from U.S. Geological Survey 7.5- and 15-minute "

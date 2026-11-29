@@ -11,6 +11,8 @@
 set -euo pipefail
 # FOSSILS=1: also carry fossils, fossils_genera, fossils_n from 03c_fossils.py
 FC=""; [ "${FOSSILS:-0}" != 0 ] && FC=",fossils,fossils_genera,fossils_n"
+# STRAT=1: also carry strat_order (card text) from 03f_strat_order.py
+[ "${STRAT:-0}" != 0 ] && FC="$FC,strat_order"
 IN=$1; OUT=$2; W=$3; S=$4; E=$5; N=$6
 rm -f "$OUT"
 ogr2ogr -f GPKG "$OUT" "$IN" -nln units_raw -t_srs EPSG:4326 -makevalid \

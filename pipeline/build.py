@@ -83,6 +83,9 @@ def main():
                     help="skip the fossil summary per unit's formation (Paleobiology Database, CC0; "
                          "one request; no site locations; Colorado: +0.6 MB)")
     ap.add_argument("--fossils", action="store_true", help=argparse.SUPPRESS)  # on by default now
+    ap.add_argument("--no-strat", action="store_true",
+                    help="skip the stratigraphic order on unit cards (unit above, unit below, thickness, "
+                         "from Macrostrat's regional columns, CC BY 4.0; two requests)")
     ap.add_argument("--no-qfaults", action="store_true",
                     help="skip the USGS Quaternary faults (fault age and slip rate; young faults drawn stronger)")
     ap.add_argument("--qfaults-zip", help="Qfaults_GIS.zip you downloaded (default: raw/qfaults/, "
@@ -151,7 +154,8 @@ def main():
         os.makedirs(d, exist_ok=True)
     B = [str(x) for x in bbox]
     py = sys.executable
-    env = dict(os.environ, POINTS="1" if a.points else "0", FOSSILS="0" if a.no_fossils else "1")
+    env = dict(os.environ, POINTS="1" if a.points else "0", FOSSILS="0" if a.no_fossils else "1",
+               STRAT="0" if a.no_strat else "1")
     # Clip to the state's own border, not just its box (26 Nov 2026): a state's
     # box takes in slivers of its neighbours, mapped from their own maps.
     outline = None
@@ -196,6 +200,10 @@ def main():
         run("3d/8 add fossil summaries by formation (Paleobiology Database)",
             [py, f"{SCRIPTS}/03d_fossils.py", "--bbox", *B, "--cache", f"{raw}/pbdb_occs.json",
              "--report", f"{out}/fossils_report.txt", f"{work}/enriched.geojson", f"{work}/enriched.geojson"])
+    if not a.no_strat:
+        run("3f/8 add stratigraphic order by formation (Macrostrat columns)",
+            [py, f"{SCRIPTS}/03f_strat_order.py", "--bbox", *B, "--cache", raw,
+             "--report", f"{out}/strat_report.txt", f"{work}/enriched.geojson", f"{work}/enriched.geojson"])
     if os.path.exists(f"{work}/lines.geojson"):
         os.remove(f"{work}/lines.geojson")
     if not a.no_lines:
@@ -295,6 +303,7 @@ def main():
                                   f"{out}/ATTRIBUTION.md",
                                   *(["--qfaults"] if not (a.no_lines or a.no_qfaults) else []),
                                   *(["--fossils"] if not a.no_fossils else []),
+                                  *(["--strat"] if not a.no_strat else []),
                                   *(["--mines"] if mines_obf else []),
                                   *(["--strike-dip", f"{out}/strike_dip_report.json"] if sd_obf else [])])
     shutil.copy(os.path.join(HERE, "style", "geology.render.xml"), out)

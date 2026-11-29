@@ -58,6 +58,10 @@ class GeologyTranslation(ogr2osm.TranslationBase):
         parts = [t["age"], t["lith"], t["strat_name"], t["descrip"]]
         if g("scale") == "medium":
             parts.append("Mapped at state scale (about 1:500,000), so boundaries are approximate")
+        if g("strat_order"):
+            # unit above, unit below, thickness, from Macrostrat's regional
+            # column (03f_strat_order.py); already " | " separated
+            parts.append(g("strat_order"))
         if t["fossils"]:
             # what has been found in this formation across the region (PBDB), never
             # where; worded as a record, not an invitation to collect
