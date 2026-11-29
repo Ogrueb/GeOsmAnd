@@ -6,7 +6,7 @@
   python3 build_release.py OUT_DIR --inputs BUILD_DIR [--style STYLE.render.xml]
 
 BUILD_DIR is a finished, clipped and licence-checked build: Colorado_{geology,mines,strike_dip}_2.obf
-(and Colorado_ages_2.obf when the build has the measured-ages add-on),
+(and Colorado_ages_2.obf with its ages_report.json when the build has the measured-ages add-on),
 its ATTRIBUTION.md, and refpoints/geology_refpoints_default.osf (from refimages/build.sh, then
 refimages/clip_osf.py). The style defaults to ../style/geology.render.xml. Writes:
   GeOsm_Colorado.osf                       thin plugin: style + icon + "GeOsm geology" download folder
@@ -169,6 +169,18 @@ def main():
     extra = open(ATTR_EXTRA).read().rstrip("\n")
     anchor = "\n\n## Source maps"
     assert anchor in attr
+    if "ages" in SRC and "USGS Geochron" not in attr:
+        # a build made before the ages add-on existed: credit it from the add-on's report
+        rp = os.path.join(a.inputs, "ages_report.json")
+        ag = json.load(open(rp)) if os.path.exists(rp) else {}
+        n = f", {ag['samples']:,} dated samples at {ag['points']:,} locations" if ag else ""
+        extra += ("\n- **Measured ages (measured-ages add-on file)" + n + ":** Hillenbrand, I.W., Thomson, K.D., "
+                  "Morgan, L.E., and others (2024, ver. 4.0 May 2025), USGS Geochron: A database of "
+                  "geochronological and thermochronological dates and data, USGS data release, "
+                  "https://doi.org/10.5066/P9RZNPIF (public domain). Each sample's card names the publication "
+                  "its age comes from."
+                  + (f" Rock units missing from a record are named from {ag['unit_fill_source']}."
+                     if ag.get("unit_fill_source") else ""))
     attr = attr.replace(anchor, "\n" + extra + anchor, 1)
     open(os.path.join(a.out, "ATTRIBUTION.md"), "w").write(attr)
     names = sorted(f for f in os.listdir(a.out) if f not in ("SHA256SUMS.txt",) and not f.startswith("."))

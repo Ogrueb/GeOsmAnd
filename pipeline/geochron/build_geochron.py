@@ -96,7 +96,9 @@ def main():
             if f.endswith(".obf") and f.lower().startswith(name.lower()):
                 os.remove(os.path.join(out, f))
         run("3/3 OBF (measured ages only)", ["bash", f"{tmp}/scripts/06_build_obf.sh", osm, out + "/"],
-            dict(os.environ, INDEX_POI="true"))
+            # one zoom band (11 and closer): the points are the same at every zoom, and
+            # each band would store every card again (3.5 MB with the default five bands)
+            dict(os.environ, INDEX_POI="true", MAP_ZOOMS=os.environ.get("AGES_MAP_ZOOMS", "11-")))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     for f in os.listdir(out):

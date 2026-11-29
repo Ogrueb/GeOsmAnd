@@ -14,10 +14,11 @@ T, rep = sys.argv[1:]
 r = json.load(open(rep))
 cnt = lambda f: len(re.findall(r"geology-dated_sample", open(f"{T}/{f}", encoding="utf-8", errors="replace").read()))
 z12, z15 = cnt("map12.txt"), cnt("map15.txt")
-poi = len(re.findall(r"outcrop", open(f"{T}/poi.txt", encoding="utf-8", errors="replace").read(), re.I))
+m = re.search(r"\[outcrop \(([\d,]+)\)\]", open(f"{T}/poi.txt", encoding="utf-8", errors="replace").read())
+poi = int(m.group(1).replace(",", "")) if m else 0
 print(f"measured ages: {r['samples']} samples, {r['ages']} ages at {r['points']} points")
 print(f"map section: z12 {z12}, z15 {z15}; POI index outcrop entries: {poi} (expected {r['points']} each)")
-sys.exit(0 if z15 == r["points"] and poi >= r["points"] else 1)
+sys.exit(0 if z12 == z15 == poi == r["points"] else 1)
 PY
 rc=$?
 rm -rf "$T"

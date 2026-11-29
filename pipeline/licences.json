@@ -207,6 +207,12 @@
    "licence": "CC BY 4.0 (project's own drawings)",
    "status": "clear",
    "basis": "Drawn by the build from Macrostrat (CC BY 4.0) and USGS (public domain) data; credit Macrostrat."
+  },
+  "geochron": {
+   "what": "Measured ages, measured-ages add-on (geochron/)",
+   "licence": "Public domain (USGS)",
+   "status": "clear",
+   "basis": "USGS Geochron ver. 4.0, USGS data release doi:10.5066/P9RZNPIF. Metadata_Geochron_v4.xml: access constraints 'None'; use constraints are the standard USGS no-warranty disclaimer. Each card cites the original publication. Checked 2026-11-29."
   }
  },
  "reference_images": {
