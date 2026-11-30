@@ -18,6 +18,10 @@ unzip -p "$MC/lib/OsmAnd-java-master-snapshot.jar" net/osmand/osm/rendering_type
 #    nothing for our points: with the geology style off, the add-on maps stay
 #    invisible. Our own geology=* main tags still carry the points for the style.
 #    The mines add-on sets it empty: stock styles keep drawing its mines (by choice).
+#    Each such object also gets geology:poi=<value> (an additional type, which no
+#    stock style draws): with the OpenGL renderer OsmAnd finds the POI for a tapped
+#    symbol by a tag value equal to the POI type ("outcrop") when the symbol has no
+#    caption that matches the name, so the map object must still carry that value.
 POI_ONLY_TAGS=${POI_ONLY_TAGS-geological=outcrop} \
 python3 - "$WORK/stock.xml" "$ROOT/osmand/geology_rendering_types.xml" "$WORK/rendering_types.xml" <<'PY'
 import os, re, sys
@@ -29,13 +33,28 @@ for tv in os.environ.get("POI_ONLY_TAGS", "").split():
     s, n = pat.subn(r'\1 map="false"', s)
     if n != 1:
         sys.exit(f"POI_ONLY_TAGS: {tv} matched {n} stock types (expected 1)")
+    c += f'\n\t<type tag="geology:poi" value="{v}" additional="true" minzoom="6" />'
 i = s.rindex("</osmand_types>")
 open(out, "w", encoding="utf-8").write(s[:i] + c + "\n" + s[i:])
 PY
 # 2. batch build. The OBF takes the OSM file's base name.
 # OBF_NAME renames the output.
 # MAP_ZOOMS picks the zoom levels stored.
-cp "$OSM" "$WORK/osm/${OBF_NAME:-$(basename "$OSM" .osm)}.osm"
+POI_ONLY_TAGS=${POI_ONLY_TAGS-geological=outcrop} \
+python3 - "$OSM" "$WORK/osm/${OBF_NAME:-$(basename "$OSM" .osm)}.osm" <<'PY'
+import os, re, sys
+src, dst = sys.argv[1:]
+pairs = [tv.split("=", 1) for tv in os.environ.get("POI_ONLY_TAGS", "").split()]
+pats = [(re.compile(r'(<tag k="%s" v="%s"\s*/>)' % (re.escape(k), re.escape(v))), v) for k, v in pairs]
+n = 0
+with open(src, encoding="utf-8") as fi, open(dst, "w", encoding="utf-8") as fo:
+    for line in fi:
+        for pat, v in pats:
+            line, k = pat.subn(lambda m: m.group(1) + '<tag k="geology:poi" v="%s"/>' % v, line)
+            n += k
+        fo.write(line)
+print(f"geology:poi added to {n} objects")
+PY
 cat > "$WORK/batch.xml" <<XML
 <?xml version="1.0" encoding="utf-8"?>
 <batch_process>
