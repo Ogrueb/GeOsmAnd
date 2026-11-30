@@ -20,7 +20,7 @@ refimages/clip_osf.py). The style defaults to ../style/geology.render.xml. Write
 --base-url defaults to the GitHub release download URL for --tag. A test plugin for a local server
 can be made with --base-url http://10.0.2.2:8000 --plugin-only.
 """
-import argparse, hashlib, json, os, shutil, zipfile, time, io
+import argparse, hashlib, json, os, shutil, sys, zipfile, time, io
 from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -37,7 +37,9 @@ DESCS = {
 }
 STYLE_SRC = os.path.join(HERE, "..", "style", "geology.render.xml")
 STYLE_NAME = "GeOsm_geology.render.xml"          # shown in OsmAnd as "GeOsm geology"
-ATTR_EXTRA = os.path.join(HERE, "attribution_extra.md")
+REFIMG_CATALOGUE = os.path.join(HERE, "..", "refimages", "sourced", "catalogue.csv")
+sys.path.insert(0, os.path.join(HERE, "..", "scripts"))
+import attribution_lib as al  # noqa: E402
 PLUGIN_ID = "geosm.colorado"
 
 
@@ -121,6 +123,30 @@ def plugin(out, style_path, maps, base_url, version):
         z.writestr("items.json", json.dumps({"version": 1, "items": items}, indent=1))
 
 
+def release_attribution(attr, inputs, has_ages, catalogue):
+    """Add to a build's ATTRIBUTION.md what it lacks, generated from licences.json: the licences
+    section, and the strike-and-dip, measured-ages and reference-picture credits (a clipped build
+    can lose these, and older builds were made before they existed)."""
+    lic = al.load()
+    anchor = "\n\n## Source maps"
+    assert anchor in attr
+    rp = lambda n: os.path.join(inputs, n)
+    sd = json.load(open(rp("strike_dip_report.json"))) if "Strike and dip (" not in attr and os.path.exists(rp("strike_dip_report.json")) else None
+    ag = None
+    if has_ages and "USGS Geochron" not in attr:
+        ag = json.load(open(rp("ages_report.json"))) if os.path.exists(rp("ages_report.json")) else {}
+    ri = catalogue if "Reference pictures" not in attr and os.path.exists(catalogue) else None
+    extra, _ = al.other_data_lines(lic, set(), strike_dip=sd, ages=ag, refimages=ri)
+    if extra:
+        if "## Other data in this build" not in attr:
+            extra = ["", "## Other data in this build", ""] + extra
+        attr = attr.replace(anchor, "\n" + "\n".join(extra) + anchor, 1)
+    if "## Licences\n" not in attr:
+        first = attr.index("\n## ")
+        attr = attr[:first] + "\n" + "\n".join(al.licences_section(lic)) + attr[first:]
+    return attr
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("out")
@@ -131,6 +157,8 @@ def main():
     ap.add_argument("--base-url")
     ap.add_argument("--plugin-version", type=int, default=2)
     ap.add_argument("--plugin-only", action="store_true", help="only write GeOsm_Colorado.osf (maps must exist in OUT)")
+    ap.add_argument("--refimages-catalogue", default=REFIMG_CATALOGUE,
+                    help="reference-picture catalogue for the picture credits (default refimages/sourced/catalogue.csv)")
     ap.add_argument("--maps-from", help="dir holding the .obf.zip files (default OUT)")
     a = ap.parse_args()
     for key in LAYERS:
@@ -161,27 +189,12 @@ def main():
         return
     shutil.copyfile(a.style, os.path.join(a.out, STYLE_NAME))
     # reference points with one icon per group (rc1 feedback), see recolor_refpoints.py
-    import subprocess, sys
+    import subprocess
     subprocess.run([sys.executable, "-I", os.path.join(HERE, "recolor_refpoints.py"),
                     refpts_src, os.path.join(a.out, "GeOsm_Colorado_reference_images.osf")], check=True)
-    # attribution: the clipped build's file plus strike-and-dip and reference-picture credits
-    attr = open(attr_src).read()
-    extra = open(ATTR_EXTRA).read().rstrip("\n")
-    anchor = "\n\n## Source maps"
-    assert anchor in attr
-    if "ages" in SRC and "USGS Geochron" not in attr:
-        # a build made before the ages add-on existed: credit it from the add-on's report
-        rp = os.path.join(a.inputs, "ages_report.json")
-        ag = json.load(open(rp)) if os.path.exists(rp) else {}
-        n = f", {ag['samples']:,} dated samples at {ag['points']:,} locations" if ag else ""
-        extra += ("\n- **Measured ages (measured-ages add-on file)" + n + ":** Hillenbrand, I.W., Thomson, K.D., "
-                  "Morgan, L.E., and others (2024, ver. 4.0 May 2025), USGS Geochron: A database of "
-                  "geochronological and thermochronological dates and data, USGS data release, "
-                  "https://doi.org/10.5066/P9RZNPIF (public domain). Each sample's card names the publication "
-                  "its age comes from."
-                  + (f" Rock units missing from a record are named from {ag['unit_fill_source']}."
-                     if ag.get("unit_fill_source") else ""))
-    attr = attr.replace(anchor, "\n" + extra + anchor, 1)
+    # attribution: the clipped build's file, completed from licences.json (scripts/attribution_lib.py)
+    # with any credit it lacks: the licences section, strike and dip, measured ages, reference pictures
+    attr = release_attribution(open(attr_src).read(), a.inputs, "ages" in SRC, a.refimages_catalogue)
     open(os.path.join(a.out, "ATTRIBUTION.md"), "w").write(attr)
     names = sorted(f for f in os.listdir(a.out) if f not in ("SHA256SUMS.txt",) and not f.startswith("."))
     names = [f for f in names if os.path.isfile(os.path.join(a.out, f))]

@@ -401,6 +401,20 @@ the file with a "Licence status" section listing what isn't clear. A source_id
 not in `licences.json` shows as "not yet checked", so a new region flags its new
 maps by itself. `--refimages <catalogue.csv>` adds the reference-picture credits.
 
+**Credits come from `licences.json` too.** Each `other_data` entry carries its
+`cite` (with `{accessed}` for the access date) and `doc_url` beside its licence
+check, and `scripts/attribution_lib.py` writes every credit line from them, so
+`08_attribution.py` and `release/build_release.py` print the same text. A
+dataset used without an entry stops the build. The file also holds the `code`
+licence (GPL-3.0) and the `tools` the build runs (GDAL, ogr2osm,
+OsmAndMapCreator, OpenJDK and Python libraries, with their licences), which
+`ATTRIBUTION.md` lists in its opening "Licences" section: code, data and tools
+each keep their own licence. `build_release.py` adds any of these sections a
+build's `ATTRIBUTION.md` lacks (licences, strike and dip from
+`strike_dip_report.json`, measured ages from `ages_report.json`, reference
+pictures from `refimages/sourced/catalogue.csv`) instead of pasting a
+hand-written file.
+
 * USGS and NPS maps, Qfaults, USMIN, MRDS, Horton and Caine: public domain.
 * Macrostrat compilation: CC BY 4.0. PBDB: CC0 (stated in its API header).
 * **Unclear (no licence that allows redistributing a modified copy):** the Utah

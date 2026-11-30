@@ -1,6 +1,12 @@
 {
  "_note": "Licence status of every source that goes into a build. Status: 'clear' = open licence or public domain, credit only; 'likely clear' = public domain content with a gap in the paper trail; 'unclear' = no licence that allows redistributing a modified copy, needs the publisher's permission or removal before public release. A Macrostrat source_id missing here is reported as 'not yet checked' by 08_attribution.py. Checked 2026-11-26 for the Colorado build.",
  "checked": "2026-11-26",
+ "code": {
+  "what": "GeOsm pipeline, map style (geology.render.xml), plugin and release scripts",
+  "licence": "GPL-3.0",
+  "doc_url": "https://github.com/Ogrueb/GeOsmAnd/blob/main/LICENSE",
+  "note": "Covers the code only. Map data and pictures keep their own licences (below); the GPL notice does not relicense them."
+ },
  "source_maps": {
   "186": {
    "licence": "Public domain (U.S. federal government work)",
@@ -158,67 +164,89 @@
    "what": "Macrostrat compilation: unit polygons, names, ages, lithology, descriptions, colours, fault and fold lines (01, 01b), regional columns (diagrams, reference drawings)",
    "licence": "CC BY 4.0",
    "status": "clear",
-   "basis": "Macrostrat API metadata: 'license: CC-BY 4.0'. Requires credit to Macrostrat and to each original source (by source_id). The rights in each underlying map are recorded per source_id under source_maps."
+   "basis": "Macrostrat API metadata: 'license: CC-BY 4.0'. Requires credit to Macrostrat and to each original source (by source_id). The rights in each underlying map are recorded per source_id under source_maps.",
+   "cite": "Peters, S.E. et al. Macrostrat: a platform for geological data integration and deep-time research. https://macrostrat.org, accessed on {accessed}.",
+   "doc_url": "https://macrostrat.org"
   },
   "qfaults": {
    "what": "Quaternary fault ages, slip rates and some traces (03c)",
    "licence": "Public domain (USGS)",
    "status": "clear",
-   "basis": "USGS Quaternary Fault and Fold Database, distributed by the USGS Earthquake Hazards Program as a federal product. Compiled with state surveys (Colorado Geological Survey for Colorado); credit both."
+   "basis": "USGS Quaternary Fault and Fold Database, distributed by the USGS Earthquake Hazards Program as a federal product. Compiled with state surveys (Colorado Geological Survey for Colorado); credit both.",
+   "cite": "U.S. Geological Survey and state geological surveys, Quaternary fault and fold database for the United States, accessed {accessed}, from https://www.usgs.gov/programs/earthquake-hazards/faults.",
+   "doc_url": "https://www.usgs.gov/programs/earthquake-hazards/faults"
   },
   "pbdb": {
    "what": "Fossil summaries per formation (03d)",
    "licence": "CC0 1.0",
    "status": "clear",
-   "basis": "PBDB data service header: 'Data License: Creative Commons CC0' (checked 2026-11-26). No sites or coordinates are shipped."
+   "basis": "PBDB data service header: 'Data License: Creative Commons CC0' (checked 2026-11-26). No sites or coordinates are shipped.",
+   "cite": "Paleobiology Database (https://paleobiodb.org).",
+   "doc_url": "https://paleobiodb.org"
   },
   "macrostrat_columns": {
    "what": "Stratigraphic order per formation on unit cards (03f)",
    "licence": "CC BY 4.0",
    "status": "clear",
-   "basis": "Macrostrat API v2 /columns and /units responses carry 'license: CC-BY 4.0' (checked 2026-11-29). Credit Macrostrat."
+   "basis": "Macrostrat API v2 /columns and /units responses carry 'license: CC-BY 4.0' (checked 2026-11-29). Credit Macrostrat.",
+   "cite": "Macrostrat regional stratigraphic columns (https://macrostrat.org), accessed {accessed}.",
+   "doc_url": "https://macrostrat.org"
   },
   "usmin": {
    "what": "Mine features, mines add-on",
    "licence": "Public domain (USGS)",
    "status": "clear",
-   "basis": "Horton and San Juan, USGS data release doi:10.5066/F78W3CHG."
+   "basis": "Horton and San Juan, USGS data release doi:10.5066/F78W3CHG.",
+   "cite": "Horton, J.D., and San Juan, C.A. (2016, rev. 2023), Prospect- and mine-related features from U.S. Geological Survey 7.5- and 15-minute topographic quadrangle maps of the United States, ver. 10.0, USGS data release, https://doi.org/10.5066/F78W3CHG.",
+   "doc_url": "https://doi.org/10.5066/F78W3CHG"
   },
   "mrds": {
    "what": "Mineral sites, mines add-on",
    "licence": "Public domain (USGS)",
    "status": "clear",
-   "basis": "USGS Mineral Resources Data System, Data Series 20."
+   "basis": "USGS Mineral Resources Data System, Data Series 20.",
+   "cite": "Mason, G.T., and Arndt, R.E. (1996), Mineral Resources Data System (MRDS), USGS Data Series 20, https://mrdata.usgs.gov/mrds/.",
+   "doc_url": "https://mrdata.usgs.gov/mrds/"
   },
   "horton_caine_2019": {
    "what": "Front Range strike and dip, strike-and-dip add-on",
    "licence": "Public domain (USGS)",
    "status": "clear",
-   "basis": "USGS data release doi:10.5066/P96RZ6H8."
+   "basis": "USGS data release doi:10.5066/P96RZ6H8.",
+   "cite": "Horton, J.D., and Caine, J.S. (2019), Structural geologic orientation data for primarily Proterozoic aged rocks, eastern-central Rocky Mountain Front Range, Colorado, USGS data release, https://doi.org/10.5066/P96RZ6H8.",
+   "doc_url": "https://doi.org/10.5066/P96RZ6H8"
   },
   "macrostrat_points": {
    "what": "Strike and dip from Macrostrat map points, strike-and-dip add-on",
    "licence": "CC BY 4.0 (Macrostrat); underlying rights per source_id",
    "status": "per source map",
-   "basis": "Colorado uses SIM 3382 (186), SIM 3399 (208), Vermejo Peak (168): public domain; Baggs (176, WSGS): unclear, 5 measurements."
+   "basis": "Colorado uses SIM 3382 (186), SIM 3399 (208), Vermejo Peak (168): public domain; Baggs (176, WSGS): unclear, 5 measurements.",
+   "cite": "Macrostrat map points (https://macrostrat.org), each credited to its source map below.",
+   "doc_url": "https://macrostrat.org"
   },
   "us_atlas": {
    "what": "Region boxes and state outline",
    "licence": "ISC (us-atlas); US Census boundaries, public domain",
    "status": "clear",
-   "basis": "us-atlas package licence."
+   "basis": "us-atlas package licence.",
+   "cite": "us-atlas (https://github.com/topojson/us-atlas), from U.S. Census Bureau cartographic boundaries.",
+   "doc_url": "https://github.com/topojson/us-atlas"
   },
   "project_drawings": {
    "what": "Generated drawings: symbol key, time-scale key, 27 regional columns, 84 stereonets, page diagrams",
    "licence": "CC BY 4.0 (project's own drawings)",
    "status": "clear",
-   "basis": "Drawn by the build from Macrostrat (CC BY 4.0) and USGS (public domain) data; credit Macrostrat."
+   "basis": "Drawn by the build from Macrostrat (CC BY 4.0) and USGS (public domain) data; credit Macrostrat.",
+   "cite": "GeOsm project drawings, made by the build from Macrostrat and USGS data.",
+   "doc_url": "https://github.com/Ogrueb/GeOsmAnd"
   },
   "geochron": {
    "what": "Measured ages, measured-ages add-on (geochron/)",
    "licence": "Public domain (USGS)",
    "status": "clear",
-   "basis": "USGS Geochron ver. 4.0, USGS data release doi:10.5066/P9RZNPIF. Metadata_Geochron_v4.xml: access constraints 'None'; use constraints are the standard USGS no-warranty disclaimer. Each card cites the original publication. Checked 2026-11-29."
+   "basis": "USGS Geochron ver. 4.0, USGS data release doi:10.5066/P9RZNPIF. Metadata_Geochron_v4.xml: access constraints 'None'; use constraints are the standard USGS no-warranty disclaimer. Each card cites the original publication. Checked 2026-11-29.",
+   "cite": "Hillenbrand, I.W., Thomson, K.D., Morgan, L.E., and others (2024, ver. 4.0 May 2025), USGS Geochron: A database of geochronological and thermochronological dates and data, USGS data release, https://doi.org/10.5066/P9RZNPIF.",
+   "doc_url": "https://doi.org/10.5066/P9RZNPIF"
   }
  },
  "reference_images": {
@@ -292,6 +320,51 @@
    "licence": "Public domain (USGS)",
    "status": "clear",
    "basis": "Credit author, title, licence and source URL (done in every point description and catalogue.csv)."
+  }
+ },
+ "tools": {
+  "_note": "Tools the build runs. They are not bundled in the released .osf or .obf files and keep their own licences; using them does not relicense them, and they do not relicense the maps.",
+  "gdal": {
+   "name": "GDAL/OGR",
+   "use": "reprojection, clipping, format conversion",
+   "licence": "MIT",
+   "doc_url": "https://gdal.org/license.html"
+  },
+  "ogr2osm": {
+   "name": "ogr2osm 1.2.1",
+   "use": "GeoJSON to OSM XML",
+   "licence": "MIT",
+   "doc_url": "https://github.com/roelderickx/ogr2osm"
+  },
+  "osmandmapcreator": {
+   "name": "OsmAndMapCreator",
+   "use": "part of OsmAnd-tools; builds the .obf files",
+   "licence": "GPL-3.0",
+   "doc_url": "https://github.com/osmandapp/OsmAnd-tools"
+  },
+  "openjdk": {
+   "name": "OpenJDK 17",
+   "use": "runs OsmAndMapCreator",
+   "licence": "GPL-2.0 with Classpath Exception",
+   "doc_url": "https://openjdk.org/legal/gplv2+ce.html"
+  },
+  "shapely": {
+   "name": "Shapely",
+   "use": "geometry operations",
+   "licence": "BSD-3-Clause",
+   "doc_url": "https://github.com/shapely/shapely"
+  },
+  "mapbox_vector_tile": {
+   "name": "mapbox-vector-tile 2.2.0",
+   "use": "reads Macrostrat line tiles",
+   "licence": "MIT",
+   "doc_url": "https://github.com/tilezen/mapbox-vector-tile"
+  },
+  "python_libs": {
+   "name": "requests, lxml, Pillow, NumPy",
+   "use": "downloads, XML, images, arrays",
+   "licence": "Apache-2.0 (requests), BSD-3-Clause (lxml, NumPy), MIT-CMU (Pillow)",
+   "doc_url": "https://pypi.org"
   }
  }
 }
