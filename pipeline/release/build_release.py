@@ -117,9 +117,9 @@ def plugin(out, style_path, maps, base_url, version, relief=()):
          "icon": {"": "ic_world_globe_dark"}, "header-color": "#7A4A1E", "items": dl}]
         + ([{"scope-id": "geosm-relief", "path": "geosm/relief", "name": {"": "LiDAR relief (optional)"},
              "icon": {"": "ic_action_terrain"}, "header-color": "#7A4A1E",
-             "description": {"text": {"": "Bare-earth relief from USGS 1 m LiDAR for a few areas, as raster "
-                                          "overlays. Switch on the Online maps plugin, then pick one under "
-                                          "Configure map > Overlay map."}},
+             "description": {"text": {"": "Bare-earth relief from USGS 1 m LiDAR for a few areas. Switch on the "
+                                          "Online maps plugin, then pick one under Configure map > "
+                                          "Underlay map and adjust the transparency slider."}},
              "items": [{"name": {"": r["title"]}, "filename": r["file"], "type": "sqlite",
                         "timestamp": int(os.path.getmtime(r["path"])),
                         "containerSize": r["bytes"], "contentSize": r["bytes"],

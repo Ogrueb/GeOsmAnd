@@ -1,6 +1,6 @@
 # LiDAR relief packs (pilot)
 
-Optional raster overlays that show bare-earth relief from USGS 1 m LiDAR under the geology colours:
+Optional raster packs that show bare-earth relief from USGS 1 m LiDAR under the geology colours:
 individual beds on a hogback, fault scarps, landslides, mine dumps. OsmAnd's own hillshade comes from
 elevation data of about 30 m and shows none of that.
 
@@ -46,12 +46,19 @@ the source in ATTRIBUTION.md. Without `--relief` the release is unchanged.
 
 1. Download a pack: Maps & Resources > Extra maps > GeOsm geology > LiDAR relief (optional).
    Or copy the `.sqlitedb` to `Android/data/net.osmand/files/tiles/`.
-2. Switch on the **Online maps** plugin (Menu > Plugins). Without it the overlay setting is not shown.
-3. Configure map > Overlay map > pick `GeOsm_relief_<area>`. Set the visibility slider near the middle.
+2. Switch on the **Online maps** plugin (Menu > Plugins). Without it the settings below are not shown.
+3. Configure map > **Underlay map** > pick `GeOsm_relief_<area>`, then set the map transparency
+   slider so the relief shows through the unit colours.
 
-Checked on OsmAnd 5.5.1 for Android (in an emulator): the Download row fetches the pack into `tiles/`,
-and the pack draws over the GeOsm geology style with the slider. Not checked on a phone or on iOS.
-At 50% the unit colours are paler; the slider on the map trades colour against relief.
+Use the pack as an **underlay**, not an overlay. On a phone the underlay keeps the unit colours,
+roads and labels readable. As an overlay (Configure map > Overlay map) the grey shading sits on top
+of everything and makes the rest of the map hard to read; it is only worth a look when you want the
+relief detail by itself for a moment. The price of the underlay is that the fine LiDAR detail is
+less obvious under the usual map layers.
+
+Checked: on a phone, underlay and overlay were compared, with the result above. In an emulator
+(OsmAnd 5.5.1 for Android) the Download row fetches the pack into `tiles/` and the pack draws
+with the GeOsm geology style. Not checked on iOS.
 
 ## Source and credit
 

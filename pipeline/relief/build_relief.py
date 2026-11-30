@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build LiDAR relief packs: bare-earth hillshade from USGS 3DEP 1 m DEMs as OsmAnd raster overlays.
+"""Build LiDAR relief packs: bare-earth hillshade from USGS 3DEP 1 m DEMs as OsmAnd raster packs.
 
   python3 build_relief.py OUT_DIR [--areas areas.json] [--only golden_morrison,...] [--work WORK_DIR]
 
@@ -13,7 +13,8 @@ UTM, grouped by lidar project. Projects overlap and edge tiles can be part-empty
 touches an area is used, oldest first, and newer projects are drawn over older ones.
 
 In OsmAnd: copy the .sqlitedb to Android/data/net.osmand/files/tiles/ (or use the Download row in
-the GeOsm plugin folder), switch on the Online maps plugin, then Configure map > Overlay map.
+the GeOsm plugin folder), switch on the Online maps plugin, then Configure map > Underlay map
+(an underlay keeps the map readable; see README.md).
 """
 import argparse, json, math, os, re, sqlite3, subprocess, sys, time, urllib.parse, urllib.request
 
