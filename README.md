@@ -17,6 +17,9 @@ Finished releases are on the [Releases](https://github.com/Ogrueb/GeOsmAnd/relea
 The first is **Colorado v1** (tag `colorado-v1`): a geology map, a mines add-on, a
 strike-and-dip add-on, reference pictures and the "GeOsm geology" map style, installed
 through one OsmAnd plugin file. Each release page has install steps.
+The install notes ([`pipeline/release/INSTALL.md`](pipeline/release/INSTALL.md)) also show how to make
+an optional 1 m LiDAR relief overlay for your own area with
+[lidar2map](https://github.com/nico579/lidar2map) and USGS 3DEP data.
 
 Only regions whose source-data licences have been checked are published. At the moment
 that is Colorado (U.S. Geological Survey, National Park Service, Macrostrat and the

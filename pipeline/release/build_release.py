@@ -196,6 +196,8 @@ def main():
     # with any credit it lacks: the licences section, strike and dip, measured ages, reference pictures
     attr = release_attribution(open(attr_src).read(), a.inputs, "ages" in SRC, a.refimages_catalogue)
     open(os.path.join(a.out, "ATTRIBUTION.md"), "w").write(attr)
+    # install notes are kept in the repo next to this script (INSTALL.md); update them per release
+    shutil.copyfile(os.path.join(HERE, "INSTALL.md"), os.path.join(a.out, "INSTALL.md"))
     names = sorted(f for f in os.listdir(a.out) if f not in ("SHA256SUMS.txt",) and not f.startswith("."))
     names = [f for f in names if os.path.isfile(os.path.join(a.out, f))]
     with open(os.path.join(a.out, "SHA256SUMS.txt"), "w") as f:
