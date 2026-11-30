@@ -62,10 +62,11 @@ def licences_section(lic):
     return L + [""]
 
 
-def other_data_lines(lic, flags, strike_dip=None, ages=None, refimages=None, accessed=None):
+def other_data_lines(lic, flags, strike_dip=None, ages=None, refimages=None, accessed=None, relief=None):
     """'Other data in this build' lines plus the entries that aren't clear, as
     (lines, flagged). flags: names among qfaults, fossils, strat, mines. strike_dip / ages: the
-    add-ons' report dicts; refimages: path to the reference-picture catalogue.csv."""
+    add-ons' report dicts; refimages: path to the reference-picture catalogue.csv; relief: the
+    LiDAR relief packs' relief_report.json list."""
     a = accessed or today()
     out, flagged = [], []
     if "qfaults" in flags:
@@ -121,4 +122,9 @@ def other_data_lines(lic, flags, strike_dip=None, ages=None, refimages=None, acc
             out.append(f"  - {clean(r['title'])}: {clean(r['author'])}, {clean(r['licence'])}, {clean(r['source_url'])}. {mod}.")
             if not r.get("licence"):
                 flagged.append((r["file"], UNCHECKED, "1 image"))
+    if relief:
+        e = other(lic, "usgs_3dep")
+        projects = ", ".join(sorted({p for r in relief for p in r.get("projects", [])}))
+        out.append(f"- **LiDAR relief packs (optional GeOsm_relief_*.sqlitedb files), {len(relief)} areas:** hillshade "
+                   f"computed by GeOsm from {cite(lic, 'usgs_3dep', a)}. Licence: {e['licence']}. Lidar projects: {projects}.")
     return out, flagged

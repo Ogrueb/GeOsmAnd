@@ -1,0 +1,31 @@
+{
+ "_note": "Pilot LiDAR relief packs. bbox is west, south, east, north in WGS84. states: project-name prefixes searched in the USGS 1 m DEM bucket (add a neighbour, e.g. \"UT\", for packs at the border).",
+ "states": ["CO", "UT", "NM"],
+ "areas": {
+  "golden_morrison": {
+   "title": "Relief: Golden to Morrison hogback",
+   "why": "Dakota hogback, Dinosaur Ridge, Red Rocks, Golden fault and the Table Mountains.",
+   "bbox": [-105.26, 39.60, -105.14, 39.78], "maxzoom": 17
+  },
+  "garden_of_the_gods": {
+   "title": "Relief: Garden of the Gods",
+   "why": "Upturned Fountain and Lyons fins against the Rampart Range fault.",
+   "bbox": [-104.94, 38.84, -104.84, 38.93], "maxzoom": 17
+  },
+  "zapata_sand_dunes": {
+   "title": "Relief: Sangre de Cristo fault at Zapata",
+   "why": "Young fault scarps across the fans at the foot of the range, south of Great Sand Dunes.",
+   "bbox": [-105.60, 37.58, -105.48, 37.78], "maxzoom": 17
+  },
+  "slumgullion": {
+   "title": "Relief: Slumgullion earthflow",
+   "why": "The active earthflow that dammed Lake San Cristobal, near Lake City.",
+   "bbox": [-107.30, 37.96, -107.18, 38.03], "maxzoom": 17
+  },
+  "central_city": {
+   "title": "Relief: Central City and Idaho Springs",
+   "why": "Mine dumps, pits and veins of the Front Range mineral belt.",
+   "bbox": [-105.56, 39.73, -105.46, 39.82], "maxzoom": 17
+  }
+ }
+}

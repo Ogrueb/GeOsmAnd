@@ -17,6 +17,8 @@ refimages/clip_osf.py). The style defaults to ../style/geology.render.xml. Write
   GeOsm_Colorado_reference_images.osf      reference points, default variant (3 tracks + pictures)
   GeOsm_geology.render.xml                 the style on its own (iOS / manual fallback)
   ATTRIBUTION.md, INSTALL.md, SHA256SUMS.txt
+  GeOsm_relief_<area>.sqlitedb             with --relief DIR: optional LiDAR relief packs, listed in the
+                                           plugin's "LiDAR relief (optional)" download folder
 --base-url defaults to the GitHub release download URL for --tag. A test plugin for a local server
 can be made with --base-url http://10.0.2.2:8000 --plugin-only.
 """
@@ -82,7 +84,7 @@ def sha(path):
     return h.hexdigest()
 
 
-def plugin(out, style_path, maps, base_url, version):
+def plugin(out, style_path, maps, base_url, version, relief=()):
     items = [
         {"type": "PLUGIN", "pluginId": PLUGIN_ID, "version": version,
          "icon": {"": "@geosm_icon.png"}, "image": {"": "@geosm_image.png"},
@@ -112,7 +114,18 @@ def plugin(out, style_path, maps, base_url, version):
          "description": {"text": {"": "Geology layers. Download the ones you want, then pick "
                                       "Configure map > Map style > GeOsm geology."}}},
         {"scope-id": "geosm-maps", "path": "geosm/colorado", "name": {"": "Colorado"},
-         "icon": {"": "ic_world_globe_dark"}, "header-color": "#7A4A1E", "items": dl}]})
+         "icon": {"": "ic_world_globe_dark"}, "header-color": "#7A4A1E", "items": dl}]
+        + ([{"scope-id": "geosm-relief", "path": "geosm/relief", "name": {"": "LiDAR relief (optional)"},
+             "icon": {"": "ic_action_terrain"}, "header-color": "#7A4A1E",
+             "description": {"text": {"": "Bare-earth relief from USGS 1 m LiDAR for a few areas, as raster "
+                                          "overlays. Switch on the Online maps plugin, then pick one under "
+                                          "Configure map > Overlay map."}},
+             "items": [{"name": {"": r["title"]}, "filename": r["file"], "type": "sqlite",
+                        "timestamp": int(os.path.getmtime(r["path"])),
+                        "containerSize": r["bytes"], "contentSize": r["bytes"],
+                        "downloadurl": base_url.rstrip("/") + "/" + r["file"],
+                        "firstsubname": {"": "GeOsm"}, "secondsubname": {"": ""},
+                        "description": {"text": {"": r.get("why", "")}}} for r in relief]}] if relief else [])})
     items.append({"type": "SUGGESTED_DOWNLOADS", "pluginId": PLUGIN_ID, "items": [{"scope-id": "geosm-maps"}]})
     white = (255, 255, 255, 255)
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
@@ -123,7 +136,7 @@ def plugin(out, style_path, maps, base_url, version):
         z.writestr("items.json", json.dumps({"version": 1, "items": items}, indent=1))
 
 
-def release_attribution(attr, inputs, has_ages, catalogue):
+def release_attribution(attr, inputs, has_ages, catalogue, relief=None):
     """Add to a build's ATTRIBUTION.md what it lacks, generated from licences.json: the licences
     section, and the strike-and-dip, measured-ages and reference-picture credits (a clipped build
     can lose these, and older builds were made before they existed)."""
@@ -136,7 +149,7 @@ def release_attribution(attr, inputs, has_ages, catalogue):
     if has_ages and "USGS Geochron" not in attr:
         ag = json.load(open(rp("ages_report.json"))) if os.path.exists(rp("ages_report.json")) else {}
     ri = catalogue if "Reference pictures" not in attr and os.path.exists(catalogue) else None
-    extra, _ = al.other_data_lines(lic, set(), strike_dip=sd, ages=ag, refimages=ri)
+    extra, _ = al.other_data_lines(lic, set(), strike_dip=sd, ages=ag, refimages=ri, relief=relief or None)
     if extra:
         if "## Other data in this build" not in attr:
             extra = ["", "## Other data in this build", ""] + extra
@@ -160,6 +173,7 @@ def main():
     ap.add_argument("--refimages-catalogue", default=REFIMG_CATALOGUE,
                     help="reference-picture catalogue for the picture credits (default refimages/sourced/catalogue.csv)")
     ap.add_argument("--maps-from", help="dir holding the .obf.zip files (default OUT)")
+    ap.add_argument("--relief", help="dir of LiDAR relief packs from ../relief/build_relief.py (optional)")
     a = ap.parse_args()
     for key in LAYERS:
         p = os.path.join(a.inputs, f"Colorado_{key}_2.obf")
@@ -183,7 +197,15 @@ def main():
                 shutil.copyfileobj(f, w, 1 << 20)
             print("zipped", zp, os.path.getsize(zp))
         maps.append((key, zp, os.path.getsize(src)))
-    plugin(os.path.join(a.out, "GeOsm_Colorado.osf"), a.style, maps, base, a.plugin_version)
+    relief = []
+    if a.relief:
+        why = {k: v.get("why", "") for k, v in json.load(open(os.path.join(HERE, "..", "relief", "areas.json")))["areas"].items()}
+        for r in json.load(open(os.path.join(a.relief, "relief_report.json"))):
+            r = dict(r, path=os.path.join(a.relief, r["file"]), why=why.get(r["key"], ""))
+            if not a.plugin_only:
+                shutil.copyfile(r["path"], os.path.join(a.out, r["file"]))
+            relief.append(r)
+    plugin(os.path.join(a.out, "GeOsm_Colorado.osf"), a.style, maps, base, a.plugin_version, relief)
     print("plugin", base)
     if a.plugin_only:
         return
@@ -194,7 +216,7 @@ def main():
                     refpts_src, os.path.join(a.out, "GeOsm_Colorado_reference_images.osf")], check=True)
     # attribution: the clipped build's file, completed from licences.json (scripts/attribution_lib.py)
     # with any credit it lacks: the licences section, strike and dip, measured ages, reference pictures
-    attr = release_attribution(open(attr_src).read(), a.inputs, "ages" in SRC, a.refimages_catalogue)
+    attr = release_attribution(open(attr_src).read(), a.inputs, "ages" in SRC, a.refimages_catalogue, relief)
     open(os.path.join(a.out, "ATTRIBUTION.md"), "w").write(attr)
     # install notes are kept in the repo next to this script (INSTALL.md); update them per release
     shutil.copyfile(os.path.join(HERE, "INSTALL.md"), os.path.join(a.out, "INSTALL.md"))
