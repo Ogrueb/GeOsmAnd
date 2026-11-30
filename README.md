@@ -7,9 +7,9 @@ strike/dip measurements packed as offline OsmAnd map files.
 
 | Tap a rock unit for its description | Optional reference points carry pictures |
 |---|---|
-| ![A tapped rock unit with its description card](docs/img/unit-card.png) | ![A reference point with a stereonet, over the Fountain Formation](docs/img/reference-point.png) |
+| ![A tapped rock unit with its description card](docs/img/unit-card.png) | ![A reference point's Media row with a stereonet, two outcrop photos and two rock columns, beside the stereonet opened full screen](docs/img/reference-point.png) |
 
-Screenshots are from the Colorado v1 release in OsmAnd on an Android tablet emulator.
+Screenshots are from the Colorado v1 release in OsmAnd on an Android tablet emulator. The two outcrop photo thumbnails are by James St. John, CC BY 2.0, from Wikimedia Commons.
 
 ## Download
 
