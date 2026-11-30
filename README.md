@@ -3,6 +3,14 @@
 Geology maps for [OsmAnd](https://osmand.net): bedrock units, faults, mines, fossils and
 strike/dip measurements packed as offline OsmAnd map files.
 
+![Geologic map of the Front Range near Boulder in OsmAnd, with rock units, faults and mine symbols](docs/img/map-front-range.png)
+
+| Tap a rock unit for its description | Optional reference points carry pictures |
+|---|---|
+| ![A tapped rock unit with its description card](docs/img/unit-card.png) | ![A reference point's Media row with a stereonet, two outcrop photos and two rock columns, beside the stereonet opened full screen](docs/img/reference-point.png) |
+
+Screenshots are from the Colorado v1 release in OsmAnd on an Android tablet emulator. The two outcrop photo thumbnails are by James St. John, CC BY 2.0, from Wikimedia Commons.
+
 ## Download
 
 Finished releases are on the [Releases](https://github.com/Ogrueb/GeOsmAnd/releases) page.
@@ -23,7 +31,7 @@ with Docker or on Debian/Ubuntu; see [`pipeline/README.md`](pipeline/README.md).
 status for every source map is in [`pipeline/licences.json`](pipeline/licences.json).
 
 The repository holds code only, not downloaded source data or built maps, apart from the
-14 sourced reference pictures in `pipeline/refimages/sourced/`.
+14 sourced reference pictures in `pipeline/refimages/sourced/` and the screenshots in `docs/img/`.
 
 ## Notes
 
