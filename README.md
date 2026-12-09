@@ -1,7 +1,8 @@
 # GeOsmAnd
 
-Geology maps for [OsmAnd](https://osmand.net): bedrock units, faults, mines, fossils and
-strike/dip measurements packed as offline OsmAnd map files.
+Geology maps for [OsmAnd](https://osmand.net): bedrock units, faults, mines, fossils,
+strike/dip measurements and measured rock ages packed as offline OsmAnd map files.
+The current release covers Colorado. [Install it](#install) in three steps.
 
 ![Geologic map of the Front Range near Boulder in OsmAnd, with rock units, faults and mine symbols](docs/img/map-front-range.png)
 
@@ -9,14 +10,27 @@ strike/dip measurements packed as offline OsmAnd map files.
 |---|---|
 | ![A tapped rock unit with its description card](docs/img/unit-card.png) | ![A reference point's Media row with a stereonet, two outcrop photos and two rock columns, beside the stereonet opened full screen](docs/img/reference-point.png) |
 
-Screenshots are from the Colorado v1 release in OsmAnd on an Android tablet emulator. The two outcrop photo thumbnails are by James St. John, CC BY 2.0, from Wikimedia Commons.
+Screenshots are from the Colorado v1 release in OsmAnd on an Android tablet emulator, with the
+"Geology colours" option at its default (rock class). The same option switches to Macrostrat's map
+colours, which give each formation its own colour. The two outcrop photo thumbnails are by James St. John, CC BY 2.0, from Wikimedia Commons.
 
-## Download
+## Install
 
-Finished releases are on the [Releases](https://github.com/Ogrueb/GeOsmAnd/releases) page.
-The first is **Colorado v1** (tag `colorado-v1`): a geology map, a mines add-on, a
-strike-and-dip add-on, reference pictures and the "GeOsm geology" map style, installed
-through one OsmAnd plugin file. Each release page has install steps.
+The current release is **Colorado v1.2**, on the
+[latest release](https://github.com/Ogrueb/GeOsmAnd/releases/latest) page. On Android:
+
+1. Download [`GeOsm_Colorado.osf`](https://github.com/Ogrueb/GeOsmAnd/releases/latest/download/GeOsm_Colorado.osf)
+   and open it with OsmAnd.
+2. In OsmAnd: Menu > Maps & Resources > Extra maps > GeOsm geology > Colorado. Tap Download on
+   "Colorado geology" and on the add-ons you want.
+3. Configure map > Map style > **GeOsm geology**.
+
+The release holds the geology map (rock units, faults, fossil summaries, rock order), three
+add-on maps (mines, strike and dip, measured ages from USGS Geochron), 414 optional reference
+points with pictures, and the "GeOsm geology" map style. Its `INSTALL.md` has the full notes:
+reference pictures, a manual route for iPhone (the plugin is untested there), updating and
+removing. Earlier versions are on the [Releases](https://github.com/Ogrueb/GeOsmAnd/releases) page.
+
 The install notes ([`pipeline/release/INSTALL.md`](pipeline/release/INSTALL.md)) also show how to make
 an optional 1 m LiDAR relief overlay for your own area with
 [lidar2map](https://github.com/nico579/lidar2map) and USGS 3DEP data.
