@@ -89,6 +89,9 @@ def classify(t):
 
 def csv_rows(path):
     """Rows of a CSV release such as Horton and Caine 2019 (USGS, doi:10.5066/P96RZ6H8).
+    Strike is right-hand rule, as the release's metadata states for its Strike and
+    Dip fields (dip direction is 90 degrees clockwise from strike), so it is used as given.
+    Two Georgetown rows carry dips of 95 and 99, flagged in Notes as likely misprints.
     Optional env vars: QUADS (comma list) keeps only those Source values;
     BBOX ("W S E N") keeps only points inside it."""
     import csv, os
