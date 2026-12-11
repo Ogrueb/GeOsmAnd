@@ -67,10 +67,12 @@ class GeologyTranslation(ogr2osm.TranslationBase):
             # what has been found in this formation across the region (PBDB), never
             # where; worded as a record, not an invitation to collect
             n = int(t["fossils:collections"] or 0)
-            f = "Fossils known from this formation in the region: " + t["fossils"]
+            # genera get a sentence of their own: in brackets after the list they
+            # read as examples of the last group only ("bird tracks (e.g. Inoceramus)")
+            f = "Fossils known from this formation in the region: " + t["fossils"].replace("; ", ", ") + "."
             if t["fossils:genera"]:
-                f += " (e.g. " + t["fossils:genera"].replace("; ", ", ") + ")"
-            f += f"; {n} PBDB collection{'s' if n != 1 else ''}" + (", few records" if n < 4 else "")
+                f += " Genera found include " + t["fossils:genera"].replace("; ", ", ") + "."
+            f += f" Based on {n} PBDB collection{'s' if n != 1 else ''}" + (", few records." if n < 4 else ".")
             parts.append(f)
         t["description"] = " | ".join(p for p in parts if p)
         if t["geology"] == "unit":
