@@ -35,7 +35,8 @@ geology-build colorado
 
 Copy `Colorado_geology_2.obf`, optionally `Colorado_mines_2.obf`, and
 `geology.render.xml` from the output folder to the phone and open each with OsmAnd, or put them in
-`Android/data/net.osmand.plus/files/`. Then pick the **Geology** map style
+OsmAnd's app folder: `Android/data/net.osmand/files/` for OsmAnd from Google Play,
+`Android/data/net.osmand.plus/files/` for OsmAnd~ from F-Droid. Then pick the **Geology** map style
 under Configure map > Map style. The style's options (colours by class or
 Macrostrat colours, fill strength, markers) are under Configure map.
 
