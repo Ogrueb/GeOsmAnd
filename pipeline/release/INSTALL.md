@@ -18,6 +18,26 @@ as optional points.
 | `ATTRIBUTION.md` | | Sources, credits and licences. |
 | `SHA256SUMS.txt` | | Checksums. |
 
+## Which OsmAnd
+
+GeOsm works in both Android builds of OsmAnd, and the steps below are the same in each.
+
+| | OsmAnd | OsmAnd~ |
+|---|---|---|
+| Where to get it | Google Play, through the [official OsmAnd site](https://osmand.net) | [F-Droid](https://f-droid.org/packages/net.osmand.plus/) |
+| Name in Android's "Open with" list | OsmAnd | OsmAnd~ |
+| App folder (for copying files by hand) | `Android/data/net.osmand/files/` | `Android/data/net.osmand.plus/files/` |
+| Tested with | 5.5.1 | 5.4.10 |
+
+* If both are on the phone, each keeps its own maps, plugins and tracks. Install GeOsm in the
+  one you use.
+* F-Droid usually ships a new OsmAnd version some weeks after Google Play. Everything here,
+  the reference pictures included, needs OsmAnd 5.4 or later, which both have.
+* If you moved OsmAnd's storage to another place, copy files to the folder shown under
+  Menu > Settings > OsmAnd settings > Data storage folder instead.
+* On iPhone, get OsmAnd from the App Store through the [official OsmAnd site](https://osmand.net)
+  and see [iPhone and manual install](#iphone-and-manual-install).
+
 ## Android (recommended route)
 
 1. On the phone, download `GeOsm_Colorado.osf` and open it with OsmAnd (from the browser's
@@ -29,7 +49,7 @@ as optional points.
 4. Go to Colorado and zoom in. Tap a rock unit, a fault marker, a mine, a strike-and-dip symbol
    or a dated sample (clock symbol, from zoom 12) to open its card; "Read full" opens the longer page.
 
-Works with OsmAnd from Google Play and OsmAnd~ from F-Droid.
+With OsmAnd~ from F-Droid, open the file with OsmAnd~ in step 1; the rest is the same.
 
 ## Reference pictures (optional)
 
@@ -87,9 +107,10 @@ try again later.
 
 ### 2. Show it in OsmAnd (Android)
 
-1. Copy the `.sqlitedb` file to `Android/data/net.osmand/files/tiles/` on the phone (with a USB
-   cable from a computer is easiest; on Android 11 and later the phone's own file manager may not
-   open the `Android/data` folder). For OsmAnd~ from F-Droid the folder is `net.osmand.plus`.
+1. Copy the `.sqlitedb` file to the `tiles` folder in OsmAnd's app folder on the phone:
+   `Android/data/net.osmand/files/tiles/` for OsmAnd, `Android/data/net.osmand.plus/files/tiles/`
+   for OsmAnd~ (see [Which OsmAnd](#which-osmand)). With a USB cable from a computer is easiest; on
+   Android 11 and later the phone's own file manager may not open the `Android/data` folder.
 2. Menu > Plugins > turn on **Online maps** (the relief is stored on the phone; the plugin is just
    what lets OsmAnd show extra map layers, and nothing is downloaded).
 3. Menu > Configure map > **Overlay map** > pick your file. Set the transparency slider near 50%
