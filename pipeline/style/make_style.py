@@ -65,6 +65,9 @@ AGE_KINDS = {   # geochron:kind: shield, label colour
 }
 age_outcrop_off = "".join(f'\t\t\t<case tag="geological" value="outcrop" additional="geochron:kind={x}" disable="true"/>\n'
                           for x in AGE_KINDS)
+# fossil sites (<Name>_fossil_sites_2.obf) are outcrop POIs too; the stock icon is off
+fossil_outcrop_off = "".join(f'\t\t\t<case tag="geological" value="outcrop" additional="{m}" disable="true"/>\n'
+                             for m in ("fossil:precision=fine", "fossil:precision=approx", "fossil:area=unit", "fossil:area=county"))
 age_icons = "".join(f'\t\t\t\t<case additional="geochron:kind={k}" shield="{sh}"/>\n' for k, (sh, _) in AGE_KINDS.items())
 age_labels = "".join(f'\t\t\t<case additional="geochron:kind={k}" nameTag="geochron:label" textSize="10" textColor="{c}" '
                      f'textHaloRadius="2" textHaloColor="#E6FFFFFF" textDy="11" textOrder="150" textMinDistance="20"/>\n'
@@ -112,6 +115,8 @@ print(f'''<?xml version="1.0" encoding="utf-8"?>
 		type="boolean" possibleValues="" category="hide"/>
 	<renderingProperty attr="hideDatedSamples" name="Hide dated samples" description="Hide measured rock ages (USGS Geochron samples, measured ages add-on map)"
 		type="boolean" possibleValues="" category="hide"/>
+	<renderingProperty attr="hideFossils" name="Hide fossil sites" description="Hide fossil sites and fossil areas (fossil sites add-on map, Paleobiology Database)"
+		type="boolean" possibleValues="" category="hide"/>
 
 	<order>
 		<switch area="true" point="false" objectType="3">
@@ -122,6 +127,7 @@ print(f'''<?xml version="1.0" encoding="utf-8"?>
 		</switch>
 		<!-- above polygons and default lines (13), below roads and trails (35+) -->
 		<switch area="false" point="false" objectType="2">
+			<case tag="geology" value="fossil_area" order="24"/>
 			<case tag="geology" value="dike" order="27"/>
 			<case tag="geology" value="fold" order="28"/>
 			<case tag="geology" value="fault" order="29"/>
@@ -162,6 +168,16 @@ print(f'''<?xml version="1.0" encoding="utf-8"?>
 	</polygon>
 
 	<line>
+		<!-- fossil sites add-on: outlines of a formation's outcrop in the county a coarse PBDB
+		     record names (never a fill, so unit colours stay). Dotted so it never reads as a
+		     fault; magenta when protected; from z11 (at 9-10 a county's outcrop is a tangle) -->
+		<switch hideFossils="false">
+			<switch minzoom="11" tag="geology" value="fossil_area" color="#6D4C41" color_0="#B3FFFFFF" cap="ROUND" pathEffect="2_5">
+				<case maxzoom="12" strokeWidth="1.6" strokeWidth_0="3.6"/>
+				<case strokeWidth="2.2" strokeWidth_0="4.6"/>
+				<apply_if additional="protected=yes" color="#D0007A"/>
+			</switch>
+		</switch>
 		<switch hideGeologyLines="false">
 			<switch minzoom="7" tag="geology" value="fault" color="#C8102E" cap="ROUND">
 				<case maxzoom="12" strokeWidth="1.2"/>
@@ -276,10 +292,10 @@ print(f'''<?xml version="1.0" encoding="utf-8"?>
 			<case minzoom="15" icon="outcrop" shield="gray_round_shield" iconVisibleSize="16" iconOrder="160"/>
 		</switch>
 		<switch geologyMarkers="false">
-{fault_outcrop_off}{dip_outcrop_off}{age_outcrop_off}{hide_outcrop}			<case tag="geology" value="unit_point" disable="true"/>
+{fault_outcrop_off}{dip_outcrop_off}{age_outcrop_off}{fossil_outcrop_off}{hide_outcrop}			<case tag="geology" value="unit_point" disable="true"/>
 		</switch>
 		<switch geologyMarkers="true">
-{fault_outcrop_off}{dip_outcrop_off}{age_outcrop_off}{hide_outcrop}			<case minzoom="15" tag="geology" value="unit_point" icon="outcrop" iconVisibleSize="16" iconOrder="220"/>
+{fault_outcrop_off}{dip_outcrop_off}{age_outcrop_off}{fossil_outcrop_off}{hide_outcrop}			<case minzoom="15" tag="geology" value="unit_point" icon="outcrop" iconVisibleSize="16" iconOrder="220"/>
 		</switch>
 		<!-- strike and dip: a small dot at each measurement. It is what makes the
 		     measurement tappable (OsmAnd opens a card only from a drawn icon or
@@ -307,6 +323,29 @@ print(f'''<?xml version="1.0" encoding="utf-8"?>
 		</switch>
 		<switch hideDatedSamples="true">
 			<case tag="geology" value="dated_sample" disable="true"/>
+		</switch>
+		<!-- fossil sites add-on (PBDB): OsmAnd's palaeontological-site icon. Protected sites
+		     (PBDB FED or NPS) on the blue shield with a red rim, others green (OsmAnd's
+		     shields have no magenta; red, brown, purple, teal and blue are in use).
+		     Sites from z11; one marker per fossil area from z11 (below 11 the newer engine
+		     titled a marker's card with the icon name). Ahead of mines (iconOrder 62). -->
+		<switch hideFossils="false">
+			<switch tag="geology" value="fossil_area_marker" icon="palaeontological_site" shield="green_round_shield" iconOrder="48">
+				<case minzoom="11" additional="protected=yes" shield="blue_red_round_shield" iconVisibleSize="20"/>
+				<case minzoom="11" iconVisibleSize="20"/>
+			</switch>
+			<switch tag="geology" value="fossil_site" icon="palaeontological_site" shield="green_round_shield" iconOrder="50">
+				<case minzoom="11" additional="protected=yes" shield="blue_red_round_shield" iconVisibleSize="18">
+					<apply_if minzoom="14" iconVisibleSize="24"/>
+				</case>
+				<case minzoom="11" iconVisibleSize="18">
+					<apply_if minzoom="14" iconVisibleSize="24"/>
+				</case>
+			</switch>
+		</switch>
+		<switch hideFossils="true">
+			<case tag="geology" value="fossil_site" disable="true"/>
+			<case tag="geology" value="fossil_area_marker" disable="true"/>
 		</switch>
 	</point>
 
@@ -336,6 +375,20 @@ print(f'''<?xml version="1.0" encoding="utf-8"?>
 		</switch>
 		<switch minzoom="13" tag="geology" value="dated_sample">
 {age_labels}		</switch>
+		<!-- fossil sites: area names from z11, site names from z14; magenta when protected -->
+		<switch hideFossils="true">
+			<case tag="geology" value="fossil_site" disable="true"/>
+			<case tag="geology" value="fossil_area" disable="true"/>
+			<case tag="geology" value="fossil_area_marker" disable="true"/>
+		</switch>
+		<switch tag="geology" value="fossil_area_marker" nameTag="" textSize="11" textBold="true" textColor="#4E342E" textHaloRadius="2" textHaloColor="#E6FFFFFF" textDy="12" textOrder="120" textWrapWidth="18">
+			<case minzoom="11" additional="protected=yes" textColor="#A0005E"/>
+			<case minzoom="11"/>
+		</switch>
+		<switch tag="geology" value="fossil_site" nameTag="" textSize="10" textColor="#4E342E" textHaloRadius="2" textHaloColor="#E6FFFFFF" textDy="11" textOrder="130" textWrapWidth="16">
+			<case minzoom="14" additional="protected=yes" textColor="#A0005E"/>
+			<case minzoom="14"/>
+		</switch>
 		<!-- mines: the name once, from our symbol; the stock objects' names are off.
 		     Every text rule names its tag (nameTag): a rule without one is tried
 		     on every text tag, which drew descriptions and "mine_dump" in v09 -->
@@ -362,7 +415,7 @@ print(f'''<?xml version="1.0" encoding="utf-8"?>
 		<case tag="geology" value="orientation" disable="true"/>
 		<!-- the unit point's name is already on the polygon label -->
 		<switch>
-{fault_outcrop_off}{dip_outcrop_off}{age_outcrop_off}			<case tag="geology" value="fault_point" disable="true"/>
+{fault_outcrop_off}{dip_outcrop_off}{age_outcrop_off}{fossil_outcrop_off}			<case tag="geology" value="fault_point" disable="true"/>
 			<case tag="geology" value="dated_sample" disable="true"/>
 {hide_outcrop}			<case tag="geology" value="unit_point" disable="true"/>
 			<case tag="geology" value="fault" disable="true"/>

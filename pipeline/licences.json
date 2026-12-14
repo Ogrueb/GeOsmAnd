@@ -177,10 +177,10 @@
    "doc_url": "https://www.usgs.gov/programs/earthquake-hazards/faults"
   },
   "pbdb": {
-   "what": "Fossil summaries per formation (03d)",
+   "what": "Fossil summaries per formation (03d) and fossil sites add-on (fossilsites/)",
    "licence": "CC0 1.0",
    "status": "clear",
-   "basis": "PBDB data service header: 'Data License: Creative Commons CC0' (checked 2026-11-26). No sites or coordinates are shipped.",
+   "basis": "PBDB data service header: 'Data License: Creative Commons CC0' (checked 2026-11-26). Since Dec 2026 the fossil-sites add-on ships collection sites and coordinates, which CC0 allows; sites PBDB flags as on federal or National Park Service land carry a protected-site warning.",
    "cite": "Paleobiology Database (https://paleobiodb.org).",
    "doc_url": "https://paleobiodb.org"
   },
@@ -225,7 +225,7 @@
    "doc_url": "https://macrostrat.org"
   },
   "us_atlas": {
-   "what": "Region boxes and state outline",
+   "what": "Region boxes, state outline and county outlines (fossil-sites add-on)",
    "licence": "ISC (us-atlas); US Census boundaries, public domain",
    "status": "clear",
    "basis": "us-atlas package licence.",
