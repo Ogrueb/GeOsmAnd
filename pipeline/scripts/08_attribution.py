@@ -4,7 +4,7 @@ contributed polygons, with the number of units each supplied.
 
 Usage: 08_attribution.py work/<name>/sources_kept.json out/<name>/ATTRIBUTION.md [--qfaults] [--fossils] [--strat] [--mines]
        [--strike-dip out/<name>/strike_dip_report.json] [--ages out/<name>/ages_report.json]
-       [--refimages catalogue.csv]
+       [--fossil-sites out/<name>/fossil_sites_report.json] [--refimages catalogue.csv]
 The flags add the credit for each optional layer that went into the build.
 Each source map gets its licence status from ../licences.json; a source_id that
 file doesn't list is reported as "not yet checked". Every other dataset's citation,
@@ -51,6 +51,7 @@ extra, more = al.other_data_lines(
     LIC, {f[2:] for f in FLAGS},
     strike_dip=json.load(open(arg("--strike-dip"))) if arg("--strike-dip") else None,
     ages=json.load(open(arg("--ages"))) if arg("--ages") else None,
+    fossil_sites=json.load(open(arg("--fossil-sites"))) if arg("--fossil-sites") else None,
     refimages=arg("--refimages"))
 flagged += more
 if extra:

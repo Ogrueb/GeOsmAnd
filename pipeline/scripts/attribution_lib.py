@@ -62,10 +62,10 @@ def licences_section(lic):
     return L + [""]
 
 
-def other_data_lines(lic, flags, strike_dip=None, ages=None, refimages=None, accessed=None):
+def other_data_lines(lic, flags, strike_dip=None, ages=None, refimages=None, accessed=None, fossil_sites=None):
     """'Other data in this build' lines plus the entries that aren't clear, as
     (lines, flagged). flags: names among qfaults, fossils, strat, mines. strike_dip / ages: the
-    add-ons' report dicts; refimages: path to the reference-picture catalogue.csv."""
+    add-ons' report dicts (fossil_sites too); refimages: path to the reference-picture catalogue.csv."""
     a = accessed or today()
     out, flagged = [], []
     if "qfaults" in flags:
@@ -74,7 +74,7 @@ def other_data_lines(lic, flags, strike_dip=None, ages=None, refimages=None, acc
     if "fossils" in flags:
         e = other(lic, "pbdb")
         out.append(f"- **Fossil summaries per formation:** {cite(lic, 'pbdb', a)}, {e['licence']}. "
-                   "Summarised by formation across the region; no collection sites are included.")
+                   "Summarised by formation across the region.")
     if "strat" in flags:
         e = other(lic, "macrostrat_columns")
         out.append("- **Stratigraphic order on unit cards (unit above, unit below, thickness):** "
@@ -109,6 +109,11 @@ def other_data_lines(lic, flags, strike_dip=None, ages=None, refimages=None, acc
         out.append(f"- **Measured ages (measured-ages add-on file){n}:** {cite(lic, 'geochron', a)}. Licence: {e['licence']}. "
                    f"Each sample's card names the publication its age comes from{refs}."
                    + (f" Rock units missing from a record are named from {ag['unit_fill_source']}." if ag.get("unit_fill_source") else ""))
+    if fossil_sites is not None:
+        fs, e = fossil_sites, other(lic, "pbdb")
+        out.append(f"- **Fossil sites (fossil-sites add-on file), {fs['site_points']:,} sites and {fs['area_markers']:,} areas "
+                   f"from {fs['collections']:,} collections:** {cite(lic, 'pbdb', a)}, {e['licence']}. Protected-land flags "
+                   f"are PBDB's own. County outlines: {cite(lic, 'us_atlas', a)}, {other(lic, 'us_atlas')['licence']}.")
     if refimages:
         rows = [r for r in csv.DictReader(open(refimages)) if r.get("tier") != "1"]
         pd = other(lic, "project_drawings")

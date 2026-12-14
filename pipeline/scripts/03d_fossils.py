@@ -6,10 +6,10 @@ fossil occurrence inside the region's box (Colorado: about 9,800 occurrences
 in about 1,800 collections, 5 MB). It is cached, so a rebuild fetches nothing.
 
 What goes on a unit is a statewide summary for its formation, never a
-location. No coordinates, collection names or site names from PBDB reach the
-map: vertebrate sites attract poaching, and many PBDB coordinates are only
-approximate anyway. A polygon of the Morrison Formation says what the
-Morrison yields across the region, not what was found at that spot.
+location: a polygon of the Morrison Formation says what the Morrison yields
+across the region, not what was found at that spot. Collection sites are a
+separate add-on (fossilsites/), which sorts them by how well PBDB locates
+them and flags those on protected land.
 
 How the join works:
   * Each PBDB occurrence names its formation (and sometimes only its group).

@@ -1,0 +1,16 @@
+	<!-- Fossil sites add-on (fossilsites/): PBDB collections as site points, and
+	     coarse records as a formation's outcrop in their county (closed lines,
+	     area=no) with one marker point each. Built into the separate
+	     <Name>_fossil_sites_2.obf. Points are also geological=outcrop (stock tag)
+	     so they are in the POI index and taps open their card; the style hides
+	     the stock outcrop icon on these. -->
+	<category name="geology_fossils">
+		<type tag="geology" value="fossil_site" minzoom="11" />
+		<type tag="geology" value="fossil_area" minzoom="11" />
+		<type tag="geology" value="fossil_area_marker" minzoom="11" />
+		<type tag="protected" value="yes" additional="true" minzoom="11" />
+		<type tag="fossil:precision" value="fine" additional="true" minzoom="11" />
+		<type tag="fossil:precision" value="approx" additional="true" minzoom="11" />
+		<type tag="fossil:area" value="unit" additional="true" minzoom="11" />
+		<type tag="fossil:area" value="county" additional="true" minzoom="11" />
+	</category>
