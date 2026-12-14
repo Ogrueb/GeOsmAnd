@@ -103,6 +103,9 @@ def main():
     ap.add_argument("--no-fossil-sites", action="store_true",
                     help="skip the fossil-sites add-on file (<Name>_fossil_sites_2.obf: Paleobiology Database "
                          "collections, protected sites flagged); see fossilsites/README.md")
+    ap.add_argument("--no-mineral-belt", action="store_true",
+                    help="skip the mineral belt add-on file (<Name>_mineral_belt_2.obf: outline of the Colorado "
+                         "Mineral Belt, USGS; only built where the belt reaches the region)")
     ap.add_argument("--no-ages", action="store_true",
                     help="skip the measured-ages add-on file (<Name>_ages_2.obf: dated samples from USGS Geochron)")
     ap.add_argument("--geochron", help="folder or zip with the USGS Geochron CSV files you downloaded "
@@ -250,7 +253,7 @@ def main():
             os.remove(os.path.join(out, f))
     run("6/8 build the OBF with OsmAndMapCreator", ["bash", f"{SCRIPTS}/06_build_obf.sh", f"{work}/{name}.osm", out + "/"])
     obf = next(os.path.join(out, f) for f in sorted(os.listdir(out))
-               if f.endswith(".obf") and not any(x in f.lower() for x in ("_mines", "_strike_dip", "_ages", "_fossil_sites")))
+               if f.endswith(".obf") and not any(x in f.lower() for x in ("_mines", "_strike_dip", "_ages", "_fossil_sites", "_mineral_belt")))
     # Mines go in a separate add-on file (<Name>_mines_2.obf, about 27 MB for
     # Colorado): many users want the geology without 47,000 mine points, and
     # the mines can be rebuilt or dropped without touching the main map.
@@ -314,6 +317,21 @@ def main():
         else:
             fs_obf = next((os.path.join(out, f) for f in sorted(os.listdir(out))
                            if f.endswith(".obf") and "_fossil_sites" in f.lower()), None)
+    # The Colorado Mineral Belt outline is a fifth add-on (<Name>_mineral_belt_2.obf, about
+    # 40 kB), built only where the belt reaches the region (exit 3 otherwise).
+    mb_obf = None
+    if not a.no_mineral_belt:
+        mbname = (key or "custom") + "_mineral_belt" if not a.name else name + "_mineral_belt"
+        r = subprocess.run(timed("mineral belt addon", [py, f"{HERE}/mineralbelt/build_mineral_belt.py", "--bbox", *B,
+                            "--name", mbname, "--data", ".", "--out", out]))
+        if r.returncode == 3:
+            pass
+        elif r.returncode:
+            print("WARNING: the mineral belt add-on was not built (see above). Rerun later if sciencebase.gov "
+                  "was unreachable, or pass --no-mineral-belt. The geology map is unaffected.", file=sys.stderr)
+        else:
+            mb_obf = next((os.path.join(out, f) for f in sorted(os.listdir(out))
+                           if f.endswith(".obf") and "_mineral_belt" in f.lower()), None)
     with open(f"{out}/verify_report.txt", "w") as rep:
         print("\n== 7/8 check every unit is in the map", flush=True)
         r = subprocess.run(timed("7 verify", ["bash", f"{SCRIPTS}/07_verify_obf.sh", obf, f"{work}/units.gpkg"]),
@@ -348,6 +366,12 @@ def main():
                             f"{out}/fossil_sites_report.json"], capture_output=True, text=True)
         open(f"{out}/verify_report.txt", "a").write("\n" + r.stdout)
         print(r.stdout, r.stderr[-2000:] if r.returncode else "")
+    if mb_obf:
+        print("\n== 7f/8 check every belt line and marker is in the mineral belt add-on", flush=True)
+        r = subprocess.run(["bash", f"{SCRIPTS}/07f_verify_mineral_belt.sh", mb_obf,
+                            f"{out}/mineral_belt_report.json"], capture_output=True, text=True)
+        open(f"{out}/verify_report.txt", "a").write("\n" + r.stdout)
+        print(r.stdout, r.stderr[-2000:] if r.returncode else "")
     run("8/8 write attribution", [py, f"{SCRIPTS}/08_attribution.py", f"{work}/sources_kept.json",
                                   f"{out}/ATTRIBUTION.md",
                                   *(["--qfaults"] if not (a.no_lines or a.no_qfaults) else []),
@@ -356,7 +380,8 @@ def main():
                                   *(["--mines"] if mines_obf else []),
                                   *(["--strike-dip", f"{out}/strike_dip_report.json"] if sd_obf else []),
                                   *(["--ages", f"{out}/ages_report.json"] if ages_obf else []),
-                                  *(["--fossil-sites", f"{out}/fossil_sites_report.json"] if fs_obf else [])])
+                                  *(["--fossil-sites", f"{out}/fossil_sites_report.json"] if fs_obf else []),
+                                  *(["--mineral-belt"] if mb_obf else [])])
     shutil.copy(os.path.join(HERE, "style", "geology.render.xml"), out)
     for f in os.listdir(out):
         if f.endswith(".gen.log"):
@@ -371,6 +396,8 @@ def main():
             shutil.rmtree(f"work/{agname}", ignore_errors=True)
         if fs_obf:
             shutil.rmtree(f"work/{fsname}", ignore_errors=True)
+        if mb_obf:
+            shutil.rmtree(f"work/{mbname}", ignore_errors=True)
     if mines_obf:
         print(f"Mines add-on: {os.path.abspath(mines_obf)} ({os.path.getsize(mines_obf) / 1e6:.1f} MB)")
     if sd_obf:
@@ -379,6 +406,8 @@ def main():
         print(f"Measured-ages add-on: {os.path.abspath(ages_obf)} ({os.path.getsize(ages_obf) / 1e6:.1f} MB)")
     if fs_obf:
         print(f"Fossil-sites add-on: {os.path.abspath(fs_obf)} ({os.path.getsize(fs_obf) / 1e6:.1f} MB)")
+    if mb_obf:
+        print(f"Mineral belt add-on: {os.path.abspath(mb_obf)} ({os.path.getsize(mb_obf) / 1e3:.0f} kB)")
     print(f"\nDone: {os.path.abspath(obf)} ({os.path.getsize(obf) / 1e6:.1f} MB)\n"
           f"Copy it and geology.render.xml to the phone and open them with OsmAnd.\n"
           f"Credit Macrostrat and the source maps in {out}/ATTRIBUTION.md when you share it.")

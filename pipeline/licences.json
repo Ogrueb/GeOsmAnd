@@ -208,6 +208,14 @@
    "cite": "Mason, G.T., and Arndt, R.E. (1996), Mineral Resources Data System (MRDS), USGS Data Series 20, https://mrdata.usgs.gov/mrds/.",
    "doc_url": "https://mrdata.usgs.gov/mrds/"
   },
+  "mineral_belt": {
+   "what": "Colorado Mineral Belt outline, mineral belt add-on (mineralbelt/)",
+   "licence": "Public domain (USGS)",
+   "status": "clear",
+   "basis": "USGS data release doi:10.5066/F78S4N46; works of the U.S. federal government are not under copyright (17 U.S.C. 105). The outline used is the one proposed by Wilson and Sims (2003, USGS Open-File Report 03-046).",
+   "cite": "Wilson, A.B. (2017), Shapefile to accompany Colorado Mineral Belt revisited, USGS data release, https://doi.org/10.5066/F78S4N46.",
+   "doc_url": "https://doi.org/10.5066/F78S4N46"
+  },
   "horton_caine_2019": {
    "what": "Front Range strike and dip, strike-and-dip add-on",
    "licence": "Public domain (USGS)",

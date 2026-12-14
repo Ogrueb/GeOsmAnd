@@ -7,15 +7,17 @@
 
 BUILD_DIR is a finished, clipped and licence-checked build: Colorado_{geology,mines,strike_dip}_2.obf
 (and Colorado_ages_2.obf with its ages_report.json when the build has the measured-ages add-on, and
-Colorado_fossil_sites_2.obf with its fossil_sites_report.json when it has the fossil-sites add-on),
+Colorado_fossil_sites_2.obf with its fossil_sites_report.json when it has the fossil-sites add-on, and
+Colorado_mineral_belt_2.obf when it has the mineral belt add-on),
 its ATTRIBUTION.md, and refpoints/geology_refpoints_default.osf (from refimages/build.sh, then
 refimages/clip_osf.py). The style defaults to ../style/geology.render.xml. Writes:
   GeOsm_Colorado.osf                       thin plugin: style + icon + "GeOsm geology" download folder
   GeOsm_Colorado_geology.obf.zip           maps, each zip holding GeOsm_Colorado_<x>.obf
   GeOsm_Colorado_mines.obf.zip
   GeOsm_Colorado_strike_dip.obf.zip
-  GeOsm_Colorado_ages.obf.zip              (when the build has it)
+  GeOsm_Colorado_ages.obf.zip              (when the build has it; fossil_sites and mineral_belt likewise)
   GeOsm_Colorado_reference_images.osf      reference points, default variant (3 tracks + pictures)
+  GeOsm_Colorado_fossil_pictures.osf       optional fossil-site pictures (with --fossil-pictures)
   GeOsm_geology.render.xml                 the style on its own (iOS / manual fallback)
   ATTRIBUTION.md, INSTALL.md, SHA256SUMS.txt
 --base-url defaults to the GitHub release download URL for --tag. A test plugin for a local server
@@ -26,16 +28,18 @@ from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = {}           # filled in main() from --inputs
-LAYERS = ("geology", "mines", "strike_dip", "ages", "fossil_sites")
-OPTIONAL = ("ages", "fossil_sites")   # left out of the release when the build has no such file
+LAYERS = ("geology", "mines", "strike_dip", "ages", "fossil_sites", "mineral_belt")
+OPTIONAL = ("ages", "fossil_sites", "mineral_belt")   # left out of the release when the build has no such file
 TITLES = {"geology": "Colorado geology", "mines": "Colorado mines", "strike_dip": "Colorado strike and dip",
-          "ages": "Colorado measured ages", "fossil_sites": "Colorado fossil sites"}
+          "ages": "Colorado measured ages", "fossil_sites": "Colorado fossil sites",
+          "mineral_belt": "Colorado mineral belt"}
 DESCS = {
     "geology": "Rock units, faults and fault markers, fossils per formation. Required for the others to make sense.",
     "mines": "Add-on: USGS mine and prospect symbols and MRDS mineral sites.",
     "strike_dip": "Add-on: strike and dip measurements (patchy coverage, public sources).",
     "ages": "Add-on: measured rock ages (USGS Geochron), with method and publication for each sample.",
     "fossil_sites": "Add-on: fossil sites from the Paleobiology Database; sites on protected land are flagged.",
+    "mineral_belt": "Add-on: outline of the Colorado Mineral Belt (USGS).",
 }
 STYLE_SRC = os.path.join(HERE, "..", "style", "geology.render.xml")
 STYLE_NAME = "GeOsm_geology.render.xml"          # shown in OsmAnd as "GeOsm geology"
@@ -93,6 +97,7 @@ def plugin(out, style_path, maps, base_url, version):
                               + ", strike-and-dip measurements"
                               + (", measured rock ages" if "ages" in SRC else "")
                               + (", fossil sites" if "fossil_sites" in SRC else "")
+                              + (", the Colorado Mineral Belt" if "mineral_belt" in SRC else "")
                               + ", drawn with the \"GeOsm geology\" map style. "
                               "Download the layers under Maps & Resources > Extra maps > GeOsm geology. "
                               "Data: U.S. Geological Survey, National Park Service, Macrostrat (CC BY 4.0) "
@@ -126,7 +131,8 @@ def plugin(out, style_path, maps, base_url, version):
         z.writestr("items.json", json.dumps({"version": 1, "items": items}, indent=1))
 
 
-def release_attribution(attr, inputs, has_ages, catalogue, has_fossil_sites=False):
+def release_attribution(attr, inputs, has_ages, catalogue, has_fossil_sites=False, has_belt=False,
+                        fossil_pictures=None):
     """Add to a build's ATTRIBUTION.md what it lacks, generated from licences.json: the licences
     section, and the strike-and-dip, measured-ages and reference-picture credits (a clipped build
     can lose these, and older builds were made before they existed)."""
@@ -142,7 +148,10 @@ def release_attribution(attr, inputs, has_ages, catalogue, has_fossil_sites=Fals
     if has_fossil_sites and "Fossil sites (" not in attr and os.path.exists(rp("fossil_sites_report.json")):
         fs = json.load(open(rp("fossil_sites_report.json")))
     ri = catalogue if "Reference pictures" not in attr and os.path.exists(catalogue) else None
-    extra, _ = al.other_data_lines(lic, set(), strike_dip=sd, ages=ag, refimages=ri, fossil_sites=fs)
+    flags = {"mineral-belt"} if has_belt and "Colorado Mineral Belt outline" not in attr else set()
+    fp = fossil_pictures if fossil_pictures and "Fossil site pictures" not in attr else None
+    extra, _ = al.other_data_lines(lic, flags, strike_dip=sd, ages=ag, refimages=ri, fossil_sites=fs,
+                                   fossil_pictures=fp)
     if extra:
         if "## Other data in this build" not in attr:
             extra = ["", "## Other data in this build", ""] + extra
@@ -166,7 +175,13 @@ def main():
     ap.add_argument("--refimages-catalogue", default=REFIMG_CATALOGUE,
                     help="reference-picture catalogue for the picture credits (default refimages/sourced/catalogue.csv)")
     ap.add_argument("--maps-from", help="dir holding the .obf.zip files (default OUT)")
+    ap.add_argument("--fossil-pictures", help="fossil-site picture bundle (.osf) to ship as the optional "
+                    "GeOsm_Colorado_fossil_pictures.osf; needs --fossil-pictures-catalogue")
+    ap.add_argument("--fossil-pictures-catalogue", help="the bundle's catalogue.json (title, author, licence and "
+                    "source of every picture), for the credits in ATTRIBUTION.md")
     a = ap.parse_args()
+    if bool(a.fossil_pictures) != bool(a.fossil_pictures_catalogue):
+        ap.error("--fossil-pictures and --fossil-pictures-catalogue go together")
     for key in LAYERS:
         p = os.path.join(a.inputs, f"Colorado_{key}_2.obf")
         if key in OPTIONAL and not os.path.exists(p):
@@ -200,8 +215,10 @@ def main():
                     refpts_src, os.path.join(a.out, "GeOsm_Colorado_reference_images.osf")], check=True)
     # attribution: the clipped build's file, completed from licences.json (scripts/attribution_lib.py)
     # with any credit it lacks: the licences section, strike and dip, measured ages, reference pictures
+    if a.fossil_pictures:
+        shutil.copyfile(a.fossil_pictures, os.path.join(a.out, "GeOsm_Colorado_fossil_pictures.osf"))
     attr = release_attribution(open(attr_src).read(), a.inputs, "ages" in SRC, a.refimages_catalogue,
-                               "fossil_sites" in SRC)
+                               "fossil_sites" in SRC, "mineral_belt" in SRC, a.fossil_pictures_catalogue)
     open(os.path.join(a.out, "ATTRIBUTION.md"), "w").write(attr)
     # install notes are kept in the repo next to this script (INSTALL.md); update them per release
     shutil.copyfile(os.path.join(HERE, "INSTALL.md"), os.path.join(a.out, "INSTALL.md"))

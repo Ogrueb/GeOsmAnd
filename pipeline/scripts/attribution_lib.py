@@ -62,10 +62,12 @@ def licences_section(lic):
     return L + [""]
 
 
-def other_data_lines(lic, flags, strike_dip=None, ages=None, refimages=None, accessed=None, fossil_sites=None):
+def other_data_lines(lic, flags, strike_dip=None, ages=None, refimages=None, accessed=None, fossil_sites=None,
+                     fossil_pictures=None):
     """'Other data in this build' lines plus the entries that aren't clear, as
-    (lines, flagged). flags: names among qfaults, fossils, strat, mines. strike_dip / ages: the
-    add-ons' report dicts (fossil_sites too); refimages: path to the reference-picture catalogue.csv."""
+    (lines, flagged). flags: names among qfaults, fossils, strat, mines, mineral-belt. strike_dip / ages: the
+    add-ons' report dicts (fossil_sites too); refimages: path to the reference-picture catalogue.csv;
+    fossil_pictures: path to the fossil-picture bundle's catalogue.json (one entry per picture)."""
     a = accessed or today()
     out, flagged = [], []
     if "qfaults" in flags:
@@ -83,6 +85,9 @@ def other_data_lines(lic, flags, strike_dip=None, ages=None, refimages=None, acc
     if "mines" in flags:
         out.append(f"- **Mine features (mines add-on file):** {cite(lic, 'usmin', a)}. Licence: {other(lic, 'usmin')['licence']}.")
         out.append(f"- **Mineral sites (mines add-on file):** {cite(lic, 'mrds', a)}. Licence: {other(lic, 'mrds')['licence']}.")
+    if "mineral-belt" in flags:
+        out.append(f"- **Colorado Mineral Belt outline (mineral belt add-on file):** {cite(lic, 'mineral_belt', a)}. "
+                   f"Licence: {other(lic, 'mineral_belt')['licence']}.")
     if strike_dip is not None:
         sd = strike_dip
         out.append(f"- **Strike and dip (strike-and-dip add-on file), {sd['measurements']:,} measurements:**")
@@ -126,4 +131,15 @@ def other_data_lines(lic, flags, strike_dip=None, ages=None, refimages=None, acc
             out.append(f"  - {clean(r['title'])}: {clean(r['author'])}, {clean(r['licence'])}, {clean(r['source_url'])}. {mod}.")
             if not r.get("licence"):
                 flagged.append((r["file"], UNCHECKED, "1 image"))
+    if fossil_pictures:
+        import json
+        pics = sorted(json.load(open(fossil_pictures)).values(), key=lambda p: (p.get("kind") != "photo", clean(p["title"]).lower()))
+        out.append(f"- **Fossil site pictures (fossil-pictures .osf), {len(pics)} images** from Wikimedia Commons and "
+                   "PhyloPic. They show what the fossils reported at a site look like; none was taken at the site. "
+                   "Each card repeats the credit of its pictures:")
+        for p in pics:
+            out.append(f"  - {clean(p['title'])}: {clean(p['author'])}, {clean(p['licence'])}, {clean(p['source_url'])}. "
+                       f"{clean(p.get('modified') or 'unchanged').rstrip('.').capitalize()}.")
+            if not p.get("licence"):
+                flagged.append((p["file"], UNCHECKED, "1 image"))
     return out, flagged

@@ -2,7 +2,7 @@
 """Write ATTRIBUTION.md for a build: Macrostrat plus every source map that
 contributed polygons, with the number of units each supplied.
 
-Usage: 08_attribution.py work/<name>/sources_kept.json out/<name>/ATTRIBUTION.md [--qfaults] [--fossils] [--strat] [--mines]
+Usage: 08_attribution.py work/<name>/sources_kept.json out/<name>/ATTRIBUTION.md [--qfaults] [--fossils] [--strat] [--mines] [--mineral-belt]
        [--strike-dip out/<name>/strike_dip_report.json] [--ages out/<name>/ages_report.json]
        [--fossil-sites out/<name>/fossil_sites_report.json] [--refimages catalogue.csv]
 The flags add the credit for each optional layer that went into the build.
