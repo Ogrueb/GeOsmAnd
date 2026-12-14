@@ -66,6 +66,8 @@ AGE_KINDS = {   # geochron:kind: shield, label colour
 age_outcrop_off = "".join(f'\t\t\t<case tag="geological" value="outcrop" additional="geochron:kind={x}" disable="true"/>\n'
                           for x in AGE_KINDS)
 # fossil sites (<Name>_fossil_sites_2.obf) are outcrop POIs too; the stock icon is off
+# mineral belt markers (<Name>_mineral_belt_2.obf) are outcrop POIs too; the stock icon is off
+belt_outcrop_off = '\t\t\t<case tag="geological" value="outcrop" additional="geology:tap=belt" disable="true"/>\n'
 fossil_outcrop_off = "".join(f'\t\t\t<case tag="geological" value="outcrop" additional="{m}" disable="true"/>\n'
                              for m in ("fossil:precision=fine", "fossil:precision=approx", "fossil:area=unit", "fossil:area=county"))
 age_icons = "".join(f'\t\t\t\t<case additional="geochron:kind={k}" shield="{sh}"/>\n' for k, (sh, _) in AGE_KINDS.items())
@@ -78,8 +80,8 @@ hide_outcrop = "".join(f'\t\t\t<case tag="geological" value="outcrop" additional
 print(f'''<?xml version="1.0" encoding="utf-8"?>
 <!-- Geology (Macrostrat): field style for the Macrostrat geology OBF.
      Inherits OsmAnd's default style, so roads, trails, contours and POIs stay.
-     Adds: semi-transparent unit fills by rock class (or Macrostrat's own map
-     colours), unit outlines, faults / fold axes / dikes, unit names at walking
+     Adds: semi-transparent unit fills in Macrostrat's own map colours (or by
+     rock class), unit outlines, faults / fold axes / dikes, unit names at walking
      zoom; young faults (USGS Qfaults) drawn stronger; mine symbols from the
      mines add-on map. Our unit-point outcrop markers are hidden (tap the coloured area
      instead), so they no longer crowd climbing and other POI icons.
@@ -95,8 +97,8 @@ print(f'''<?xml version="1.0" encoding="utf-8"?>
      (USGS DS 1052). Full list in README.md. -->
 <renderingStyle name="Geology (Macrostrat)" depends="default" version="1">
 
-	<renderingProperty attr="geologyColors" name="Geology colours" description="Colour geologic units by rock class, or with Macrostrat's map colours"
-		type="string" possibleValues="macrostrat" defaultValueDescription="class" category="details"/>
+	<renderingProperty attr="geologyColors" name="Geology colours" description="Colour geologic units with Macrostrat's map colours, or by rock class"
+		type="string" possibleValues="class" defaultValueDescription="macrostrat" category="details"/>
 	<renderingProperty attr="geologyFill" name="Geology fill strength" description="How strongly geologic units are tinted"
 		type="string" possibleValues="light,strong" defaultValueDescription="normal" category="details"/>
 	<renderingProperty attr="geologyMarkers" name="Geology unit markers" description="Show a marker inside each geologic unit (hidden by default; tap the coloured area instead)"
@@ -118,6 +120,9 @@ print(f'''<?xml version="1.0" encoding="utf-8"?>
 	<renderingProperty attr="hideFossils" name="Hide fossil sites" description="Hide fossil sites and fossil areas (fossil sites add-on map, Paleobiology Database)"
 		type="boolean" possibleValues="" category="hide"/>
 
+	<renderingProperty attr="hideMineralBelt" name="Hide mineral belt" description="Hide the Colorado Mineral Belt outline and its markers (mineral belt add-on map)"
+		type="boolean" possibleValues="" category="hide"/>
+
 	<order>
 		<switch area="true" point="false" objectType="3">
 			<case tag="geology" value="unit" order="9"/>
@@ -128,6 +133,7 @@ print(f'''<?xml version="1.0" encoding="utf-8"?>
 		<!-- above polygons and default lines (13), below roads and trails (35+) -->
 		<switch area="false" point="false" objectType="2">
 			<case tag="geology" value="fossil_area" order="24"/>
+			<case tag="geology" value="mineral_belt" order="25"/>
 			<case tag="geology" value="dike" order="27"/>
 			<case tag="geology" value="fold" order="28"/>
 			<case tag="geology" value="fault" order="29"/>
@@ -145,9 +151,11 @@ print(f'''<?xml version="1.0" encoding="utf-8"?>
 	<polygon>
 		<switch minzoom="6" tag="geology" value="unit" strokeWidth_2="1">
 			<apply_if maxzoom="11" strokeWidth_2="0"/>
-			<switch geologyColors="macrostrat">
-{by_macro}			</switch>
-{by_class}		</switch>
+			<!-- Macrostrat's map colours unless "class" is chosen; a unit with no map
+			     colour falls through to its rock class -->
+			<switch geologyColors="class">
+{by_class}			</switch>
+{by_macro}{by_class}		</switch>
 		<!-- mines add-on: dumps and tailings over the unit fill; pits keep OsmAnd's
 		     quarry pattern and get an outline -->
 		<switch hideMines="false" minzoom="13" tag="geology" value="mine_feature">
@@ -168,6 +176,17 @@ print(f'''<?xml version="1.0" encoding="utf-8"?>
 	</polygon>
 
 	<line>
+		<!-- mineral belt add-on: the belt's edge as a teal line on a white casing, dashed
+		     where the source draws it as uncertain. An outline, never a fill, so unit
+		     colours stay. -->
+		<switch hideMineralBelt="false">
+			<switch minzoom="6" tag="geology" value="mineral_belt" color="#00695C" color_0="#E6FFFFFF" cap="ROUND">
+				<case maxzoom="8" strokeWidth="2.4" strokeWidth_0="5"/>
+				<case maxzoom="11" strokeWidth="2.8" strokeWidth_0="5.5"/>
+				<case strokeWidth="3.2" strokeWidth_0="6"/>
+				<apply_if additional="belt:certainty=approximate" pathEffect="10_6"/>
+			</switch>
+		</switch>
 		<!-- fossil sites add-on: outlines of a formation's outcrop in the county a coarse PBDB
 		     record names (never a fill, so unit colours stay). Dotted so it never reads as a
 		     fault; magenta when protected; from z11 (at 9-10 a county's outcrop is a tangle) -->
@@ -256,28 +275,30 @@ print(f'''<?xml version="1.0" encoding="utf-8"?>
 		</switch>
 		<switch hideMines="false">
 			<!-- same look as OsmAnd's own mines (icon on a brown dot, 24 px), so
-			     these match the OSM mines nearby -->
+			     these match the OSM mines nearby. Thinned by zoom: 13 mines only; 14 adds
+			     mills, placers and MRDS producers; 15 adits, shafts, pits, dumps and
+			     tailings; prospects and other mineral sites from 16 -->
 			<switch tag="geology" value="mine_feature" shield="brown_round_shield" iconVisibleSize="24">
-				<case minzoom="13" additional="mine:class=shaft" icon="man_made_mineshaft" iconOrder="60"/>
-				<case minzoom="13" additional="mine:class=adit" icon="man_made_adit" iconOrder="60"/>
+				<case minzoom="15" additional="mine:class=shaft" icon="man_made_mineshaft" iconOrder="60"/>
+				<case minzoom="15" additional="mine:class=adit" icon="man_made_adit" iconOrder="60"/>
 				<case minzoom="13" additional="mine:class=mine" icon="historic_mine" iconOrder="61"/>
 				<case minzoom="14" additional="mine:class=mill" icon="historic_mine" iconOrder="62"/>
 				<case minzoom="14" additional="mine:class=placer" icon="historic_mine" iconOrder="62"/>
-				<case minzoom="14" additional="mine:class=pit" icon="historic_mine" iconOrder="63"/>
-				<case minzoom="14" additional="mine:class=dump" icon="historic_mine" iconOrder="64"/>
-				<case minzoom="14" additional="mine:class=tailings_pond" icon="historic_mine" iconOrder="64"/>
+				<case minzoom="15" additional="mine:class=pit" icon="historic_mine" iconOrder="63"/>
+				<case minzoom="15" additional="mine:class=dump" icon="historic_mine" iconOrder="64"/>
+				<case minzoom="15" additional="mine:class=tailings_pond" icon="historic_mine" iconOrder="64"/>
 				<switch hideMineProspects="false">
-					<case minzoom="15" additional="mine:class=prospect" icon="historic_mine" iconVisibleSize="20" iconOrder="230"/>
-					<case minzoom="15" additional="mine:class=other" icon="historic_mine" iconVisibleSize="20" iconOrder="230"/>
+					<case minzoom="16" additional="mine:class=prospect" icon="historic_mine" iconVisibleSize="20" iconOrder="230"/>
+					<case minzoom="16" additional="mine:class=other" icon="historic_mine" iconVisibleSize="20" iconOrder="230"/>
 				</switch>
 			</switch>
-			<!-- MRDS sites with no topo symbol nearby: producers from z14, the rest from z15 -->
+			<!-- MRDS sites with no topo symbol nearby: producers from z14, the rest from z16 -->
 			<switch tag="geology" value="mineral_site" shield="brown_round_shield" iconVisibleSize="24">
 				<case minzoom="14" additional="mine:status=producer" icon="historic_mine" iconOrder="62"/>
 				<case minzoom="14" additional="mine:status=past_producer" icon="historic_mine" iconOrder="62"/>
 				<case minzoom="14" additional="mine:status=plant" icon="historic_mine" iconOrder="62"/>
 				<switch hideMineProspects="false">
-					<case minzoom="15" icon="historic_mine" iconVisibleSize="20" iconOrder="231"/>
+					<case minzoom="16" icon="historic_mine" iconVisibleSize="20" iconOrder="231"/>
 				</switch>
 			</switch>
 		</switch>
@@ -292,10 +313,10 @@ print(f'''<?xml version="1.0" encoding="utf-8"?>
 			<case minzoom="15" icon="outcrop" shield="gray_round_shield" iconVisibleSize="16" iconOrder="160"/>
 		</switch>
 		<switch geologyMarkers="false">
-{fault_outcrop_off}{dip_outcrop_off}{age_outcrop_off}{fossil_outcrop_off}{hide_outcrop}			<case tag="geology" value="unit_point" disable="true"/>
+{fault_outcrop_off}{dip_outcrop_off}{age_outcrop_off}{fossil_outcrop_off}{belt_outcrop_off}{hide_outcrop}			<case tag="geology" value="unit_point" disable="true"/>
 		</switch>
 		<switch geologyMarkers="true">
-{fault_outcrop_off}{dip_outcrop_off}{age_outcrop_off}{fossil_outcrop_off}{hide_outcrop}			<case minzoom="15" tag="geology" value="unit_point" icon="outcrop" iconVisibleSize="16" iconOrder="220"/>
+{fault_outcrop_off}{dip_outcrop_off}{age_outcrop_off}{fossil_outcrop_off}{belt_outcrop_off}{hide_outcrop}			<case minzoom="15" tag="geology" value="unit_point" icon="outcrop" iconVisibleSize="16" iconOrder="220"/>
 		</switch>
 		<!-- strike and dip: a small dot at each measurement. It is what makes the
 		     measurement tappable (OsmAnd opens a card only from a drawn icon or
@@ -347,6 +368,15 @@ print(f'''<?xml version="1.0" encoding="utf-8"?>
 			<case tag="geology" value="fossil_site" disable="true"/>
 			<case tag="geology" value="fossil_area_marker" disable="true"/>
 		</switch>
+		<!-- mineral belt add-on: markers along the belt's edge are the tap targets (a bare
+		     line opens no card). From z11: below that the newer engine titled the card
+		     with the icon's name. Ahead of mines (iconOrder 62). -->
+		<switch hideMineralBelt="false">
+			<case minzoom="11" tag="geology" value="belt_point" icon="historic_boundary_stone" shield="darkcyan_round_shield" iconOrder="40" iconVisibleSize="22"/>
+		</switch>
+		<switch hideMineralBelt="true">
+			<case tag="geology" value="belt_point" disable="true"/>
+		</switch>
 	</point>
 
 	<text>
@@ -389,6 +419,12 @@ print(f'''<?xml version="1.0" encoding="utf-8"?>
 			<case minzoom="14" additional="protected=yes" textColor="#A0005E"/>
 			<case minzoom="14"/>
 		</switch>
+		<!-- mineral belt: its name along the line from z8; the markers carry no label -->
+		<switch hideMineralBelt="true">
+			<case tag="geology" value="mineral_belt" disable="true"/>
+			<case tag="geology" value="belt_point" disable="true"/>
+		</switch>
+		<case minzoom="8" tag="geology" value="mineral_belt" nameTag="" textOnPath="true" textSize="12" textBold="true" textColor="#004D40" textHaloRadius="2" textHaloColor="#E6FFFFFF" textDy="-8" textOrder="110" textMinDistance="250"/>
 		<!-- mines: the name once, from our symbol; the stock objects' names are off.
 		     Every text rule names its tag (nameTag): a rule without one is tried
 		     on every text tag, which drew descriptions and "mine_dump" in v09 -->
@@ -415,7 +451,7 @@ print(f'''<?xml version="1.0" encoding="utf-8"?>
 		<case tag="geology" value="orientation" disable="true"/>
 		<!-- the unit point's name is already on the polygon label -->
 		<switch>
-{fault_outcrop_off}{dip_outcrop_off}{age_outcrop_off}{fossil_outcrop_off}			<case tag="geology" value="fault_point" disable="true"/>
+{fault_outcrop_off}{dip_outcrop_off}{age_outcrop_off}{fossil_outcrop_off}{belt_outcrop_off}			<case tag="geology" value="fault_point" disable="true"/>
 			<case tag="geology" value="dated_sample" disable="true"/>
 {hide_outcrop}			<case tag="geology" value="unit_point" disable="true"/>
 			<case tag="geology" value="fault" disable="true"/>

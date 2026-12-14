@@ -1,0 +1,12 @@
+	<!-- Mineral belt add-on (mineralbelt/): the Colorado Mineral Belt outline as
+	     lines and marker points along it. Built into the separate
+	     <Name>_mineral_belt_2.obf. Markers are also geological=outcrop (stock
+	     tag) so they are in the POI index and taps open their card; geology:tap
+	     lets the style hide the stock outcrop icon on them. -->
+	<category name="geology_mineral_belt">
+		<type tag="geology" value="mineral_belt" minzoom="6" />
+		<type tag="belt:certainty" value="certain" additional="true" minzoom="6" />
+		<type tag="belt:certainty" value="approximate" additional="true" minzoom="6" />
+		<type tag="geology" value="belt_point" minzoom="9" />
+		<type tag="geology:tap" value="belt" additional="true" minzoom="9" />
+	</category>

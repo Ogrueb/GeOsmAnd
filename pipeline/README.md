@@ -87,6 +87,8 @@ it are left out (see "Clipping to the state border" below). `boulder` and
 * `<Name>_strike_dip_2.obf`: the strike-and-dip add-on (see "Extra layers").
 * `<Name>_ages_2.obf`: the measured-ages add-on (see "Extra layers").
 * `<Name>_fossil_sites_2.obf`: the fossil-sites add-on (see "Extra layers").
+* `<Name>_mineral_belt_2.obf`: the mineral belt add-on, only where the belt
+  reaches the region (see "Extra layers").
 * `geology.render.xml`: the field style (milestone 3).
 * `ATTRIBUTION.md`: the Macrostrat citation and every source map used, with
   the number of units each supplied. Keep it with the OBF when you share it.
@@ -205,10 +207,11 @@ Set `MACROSTRAT_API` or `MACROSTRAT_TILES` to point at a mirror.
 | USGS Quaternary faults (Qfaults, public domain) | `fault:activity`, `fault:age`, `fault:slip_rate`, `fault:slip_sense`, `website` on faults; young faults drawn wider and brighter (Holocene and historic with a yellow casing); a "Quaternary fault ..." line first on the tap card | `--no-qfaults` | in the main file |
 | PBDB fossil summaries (CC0) | `fossils`, `fossils:genera`, `fossils:collections` on units, and a "Fossils known from this formation in the region: ..." part on the unit tap card. No site locations (those are the fossil-sites add-on) | `--no-fossils` | in the main file |
 | Macrostrat stratigraphic columns (CC BY 4.0) | "Above: ... \| Below: ... \| Thickness: ..." parts on the tap card of sedimentary units, matched by formation name to Macrostrat's regional column, with a note that the order is regional, not measured at that spot. A break of more than 1 Myr shows as "a gap in the record". Colorado: 19 columns, 7,870 polygons, 77% of the area of named sedimentary units | `--no-strat` | about +1.5 MB in the main file (59.4 to 60.8 MB on 29 Nov 2026) |
-| USGS topo mine symbols (USMIN) + MRDS mineral sites (public domain) | a separate add-on file `<Name>_mines_2.obf`: adit, shaft, mine, pit, prospect and dump symbols from z13 to z15, minerals on tap, and "Old mine opening: unstable ground and bad air. Do not enter." on every adit and shaft | `--no-mines` | 29.6 MB add-on |
+| USGS topo mine symbols (USMIN) + MRDS mineral sites (public domain) | a separate add-on file `<Name>_mines_2.obf`: mine symbols thinned by zoom (z13 mines only; z14 adds mills, placers and MRDS producers; z15 adits, shafts, pits, dumps and tailings; z16 prospects and other mineral sites), minerals on tap, and "Old mine opening: unstable ground and bad air. Do not enter." on every adit and shaft | `--no-mines` | 29.6 MB add-on |
 | Strike and dip: USGS Front Range orientations (Horton and Caine 2019, public domain) + Macrostrat map points (CC BY 4.0) | a separate add-on file `<Name>_strike_dip_2.obf`: bedding, overturned bedding, foliation, vertical and horizontal symbols, pre-rotated, from z15, dip numbers from z17, the record on tap. Colorado: 23,192 measurements, 1,484 bedding and 90 overturned | `--no-strike-dip` | 7.5 MB add-on |
 | Measured ages: USGS Geochron ver. 4.0 (public domain) | a separate add-on file `<Name>_ages_2.obf`: one point per dated-sample location, a clock on a dot coloured by the kind of age from z12, the age ("1.71 Ga") from z13, and on tap the age, method, rock, publication and sample. Colorado: 1,902 samples at 1,542 points | `--no-ages` | 2.5 MB add-on (0.9 MB zipped) |
 | Fossil sites: Paleobiology Database collections (CC0), US Census county outlines (public domain) | a separate add-on file `<Name>_fossil_sites_2.obf`: well-located collections as site points (palaeontological-site icon from z11, names from z14); coarse records (placed by county or region) never as points, but on their formation's outcrop in their county (dotted outline and a marker) or on their county (marker only), and only where that is confident; sites PBDB flags as federal or National Park Service land on a blue-and-red marker with "PROTECTED SITE ..." first on the card. Colorado: 1,795 collections, 540 site points, 80 areas | `--no-fossil-sites` | about 2 MB add-on |
+| Colorado Mineral Belt outline: USGS (Wilson 2017, public domain) | a separate add-on file `<Name>_mineral_belt_2.obf`, built only where the belt reaches the region: the belt's edge as a teal line from z6 (dashed where the source marks it uncertain), its name along the line from z8, and a marker about every 45 km from z11 whose tap opens a short description. Outline only, never a fill, so unit colours stay. Colorado: 4 lines, 31 markers | `--no-mineral-belt` | about 40 kB add-on |
 
 Colorado on 23 Nov 2026: main file 77.8 MB (74.7 MB without faults and
 fossils) and mines add-on 29.6 MB.
@@ -235,6 +238,9 @@ Fossil sites fetch from paleobiodb.org and the npm registry (county outlines)
 and need this build's rock units, so they run after step 3; if PBDB can't be
 reached the build warns and carries on without the add-on. See
 `fossilsites/README.md`.
+The mineral belt outline is downloaded from sciencebase.gov into
+`raw/mineral_belt/`; if that fails the build warns and carries on without the
+add-on. See `mineralbelt/README.md`.
 
 ## Release files and reference points
 

@@ -1,20 +1,23 @@
 # GeOsm Colorado geology for OsmAnd: installing
 
 An offline geologic map of Colorado for the OsmAnd app: tappable rock units, faults, mines,
-strike-and-dip measurements and measured rock ages, with reference pictures (rock photos, columns and stereonets)
-as optional points.
+strike-and-dip measurements, measured rock ages, fossil sites and the Colorado Mineral Belt, with reference
+pictures (rock photos, columns, stereonets and fossils) as optional points.
 
 ## Files on this page
 
 | File | Size | What it is |
 |---|---|---|
-| `GeOsm_Colorado.osf` | 19 KB | The plugin: the "GeOsm geology" map style and a download folder for the maps. Start here. |
+| `GeOsm_Colorado.osf` | 20 KB | The plugin: the "GeOsm geology" map style and a download folder for the maps. Start here. |
 | `GeOsm_Colorado_geology.obf.zip` | 34 MB (80 MB unpacked) | Rock units, faults and fault markers, fossil summaries, rock order (unit above and below). The main map. |
 | `GeOsm_Colorado_mines.obf.zip` | 8 MB (30 MB) | Add-on: mine and prospect symbols, mineral sites. |
 | `GeOsm_Colorado_strike_dip.obf.zip` | 10 MB (34 MB) | Add-on: 32,056 strike and dip measurements from USGS and National Park Service maps. |
 | `GeOsm_Colorado_ages.obf.zip` | 1 MB (2.5 MB) | Add-on: measured rock ages (USGS Geochron), with method and publication for each sample. |
+| `GeOsm_Colorado_fossil_sites.obf.zip` | 0.9 MB (1.8 MB) | Add-on: fossil sites from the Paleobiology Database. Sites on protected land are flagged. |
+| `GeOsm_Colorado_mineral_belt.obf.zip` | 15 KB (36 KB) | Add-on: outline of the Colorado Mineral Belt. |
 | `GeOsm_Colorado_reference_images.osf` | 9 MB | Optional: 414 reference points in three tracks (photos, stereonets, columns), each with pictures. |
-| `GeOsm_geology.render.xml` | 92 KB | The map style on its own, for a manual install. |
+| `GeOsm_Colorado_fossil_pictures.osf` | 16 MB | Optional: 298 picture points on the fossil sites (photos, drawings and silhouettes of what was found). |
+| `GeOsm_geology.render.xml` | 100 KB | The map style on its own, for a manual install. |
 | `ATTRIBUTION.md` | | Sources, credits and licences. |
 | `SHA256SUMS.txt` | | Checksums. |
 
@@ -46,8 +49,9 @@ GeOsm works in both Android builds of OsmAnd, and the steps below are the same i
 2. Menu > Maps & Resources > Downloads, section Extra maps > GeOsm geology > Colorado. Tap Download on "Colorado geology", and on the
    add-ons you want. OsmAnd unpacks them itself. This needs an internet connection.
 3. Menu > Configure map > Map style > **GeOsm geology**.
-4. Go to Colorado and zoom in. Tap a rock unit, a fault marker, a mine, a strike-and-dip symbol
-   or a dated sample (clock symbol, from zoom 12) to open its card; "Read full" opens the longer page.
+4. Go to Colorado and zoom in. Tap a rock unit, a fault marker, a mine, a strike-and-dip symbol,
+   a dated sample (clock symbol, from zoom 12), a fossil site or a mineral belt marker (both from zoom 11)
+   to open its card; "Read full" opens the longer page.
 
 With OsmAnd~ from F-Droid, open the file with OsmAnd~ in step 1; the rest is the same.
 
@@ -58,6 +62,57 @@ With OsmAnd~ from F-Droid, open the file with OsmAnd~ in step 1; the rest is the
 3. Menu > My places > Tracks: three tracks named `geology_co_reference_photos`, `..._stereonets`
    and `..._columns`. Show the ones you want; each can be switched on and off on its own.
    Tap a point to see its pictures.
+
+## Fossil sites and their pictures
+
+The fossil sites map shows where the Paleobiology Database records fossil finds. A site on federal or
+National Park Service land has a blue-and-red marker and a magenta name, and its card starts with
+"PROTECTED SITE": fossils there are protected by law. Elsewhere, check who owns the land before you collect.
+Records that the database places only by county are not drawn as points. They show as a dotted outline of
+the formation in that county, with one marker.
+
+`GeOsm_Colorado_fossil_pictures.osf` is optional and adds pictures:
+
+1. Download it and open it with OsmAnd. Tick My places, tap Continue, wait, then Close.
+2. Menu > My places > Tracks: show the track `geology_co_fossil_pictures`. If it is not listed, restart OsmAnd.
+3. Each picture point is named "Pictures: ..." and sits on its fossil site. Tap the spot and OsmAnd lists
+   both; the "Pictures" one has the photos, drawings or silhouettes, with their credits. The pictures show
+   what the fossils reported there look like. None was taken at the site.
+
+Hide the track to see only the site markers. When you replace an older copy of the file, delete the old
+track first.
+
+## Planning a trip (works offline)
+
+The GeOsm maps have no roads. To find places and get directions without a signal, also download
+OsmAnd's own Colorado map before you go.
+
+**Before you leave (with internet)**
+
+1. Menu > Maps & Resources > Download maps > North America > United States > Colorado: download the map.
+2. Install the GeOsm maps as above.
+3. If you use the reference pictures, show their tracks (My places > Tracks). OsmAnd only searches the
+   points of tracks that are shown on the map.
+
+**Finding places**
+
+* **Mines and mineral sites:** tap Search and type the name, for example "Fairday Mine". Results are sorted by
+  distance from the map, so for a mine far away, move the map there first or tap Show more.
+* **Faults:** search by name, for example "Sangre de Cristo".
+* **Reference points** (classic localities, rock photos, columns, stereonets): search by name, for example
+  "Great Unconformity", or a formation name such as "Fountain Formation".
+* **Rock units** are not in Search: many units share a name. Find them on the map, or search a reference point named after the
+  formation, then tap the unit's name on the map to open its card.
+
+**Getting there**
+
+* On any card, tap **Navigation**. OsmAnd sets the spot as your destination and routes from your position.
+  To plan from somewhere else, tap From and pick a place.
+* To plan a day with several stops, tap **Marker** (or **Add**, to save a favourite) on each card first, then
+  add them as stops with the **+** next to "To" in the route screen.
+* A rock unit as destination shows up under the nearest address, not its name. Save it as a favourite first if
+  you want to keep the name.
+* Routes end at the nearest road or track. For the last stretch to an outcrop, switch the profile to walking.
 
 ## Optional: LiDAR relief for your own area
 
@@ -148,9 +203,16 @@ older "GeOsm Colorado geology"; and delete the old `geology_co_reference_...` tr
 ## Removing
 
 Menu > Plugins > GeOsm Colorado geology > Delete. Then delete the GeOsm maps in
-Maps & Resources > Local, and the reference tracks in My places > Tracks.
+Maps & Resources > Local, and the reference and fossil picture tracks in My places > Tracks.
 
 ## Known limits
+
+* If Configure map > Map magnifier is set well above 100%, faults and symbols draw several times their
+  normal size and the map shows less detail than usual for the zoom. Set it back to 100%.
+* OsmAnd 5.5 lists the `geology_` pictures in its Media library next to your own photos. Deleting one
+  there also removes it from the geology points; importing the `.osf` again restores it.
+* Fossil sites are where the Paleobiology Database places a record, which can be off by hundreds of
+  metres or more. Each card says how well the site is located.
 
 * Faults come from many source maps. Where two maps meet, their faults can stop at the edge and
   not line up (for example around Paradox Valley).
@@ -166,7 +228,8 @@ Maps & Resources > Local, and the reference tracks in My places > Tracks.
 
 See `ATTRIBUTION.md`. In short: Macrostrat (CC BY 4.0), the U.S. Geological Survey and National
 Park Service maps it compiles (public domain), USGS Quaternary fault, mine and mineral-site
-data and USGS Geochron ages (public domain), the Paleobiology Database (CC0), and the photographers named for each picture.
+data, USGS Geochron ages and the USGS mineral belt outline (public domain), the Paleobiology Database (CC0),
+and the photographers and artists named for each picture (Wikimedia Commons and PhyloPic).
 
 A relief layer you make yourself with lidar2map uses USGS 3D Elevation Program (3DEP) 1 m
 elevation data (public domain, U.S. Geological Survey) and is made with lidar2map by nico579 (GPL-3).
