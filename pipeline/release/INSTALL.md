@@ -13,8 +13,8 @@ pictures (rock photos, columns, stereonets and fossils) as optional points.
 | `GeOsm_Colorado_mines.obf.zip` | 8 MB (30 MB) | Add-on: mine and prospect symbols, mineral sites. |
 | `GeOsm_Colorado_strike_dip.obf.zip` | 10 MB (34 MB) | Add-on: 32,056 strike and dip measurements from USGS and National Park Service maps. |
 | `GeOsm_Colorado_ages.obf.zip` | 1 MB (2.5 MB) | Add-on: measured rock ages (USGS Geochron), with method and publication for each sample. |
-| `GeOsm_Colorado_fossil_sites.obf.zip` | 0.9 MB (1.8 MB) | Add-on: fossil sites from the Paleobiology Database. Sites on protected land are flagged. |
-| `GeOsm_Colorado_mineral_belt.obf.zip` | 15 KB (36 KB) | Add-on: outline of the Colorado Mineral Belt. |
+| `GeOsm_Colorado_fossil_sites.obf.zip` | 0.6 MB (1.2 MB) | Add-on: fossil sites from the Paleobiology Database. Sites on protected land are flagged. |
+| `GeOsm_Colorado_mineral_belt.obf.zip` | 7 KB (36 KB) | Add-on: outline of the Colorado Mineral Belt. |
 | `GeOsm_Colorado_reference_images.osf` | 9 MB | Optional: 414 reference points in three tracks (photos, stereonets, columns), each with pictures. |
 | `GeOsm_Colorado_fossil_pictures.osf` | 16 MB | Optional: 298 picture points on the fossil sites (photos, drawings and silhouettes of what was found). |
 | `GeOsm_geology.render.xml` | 100 KB | The map style on its own, for a manual install. |

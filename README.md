@@ -1,6 +1,6 @@
 # GeOsmAnd
 
-Geology maps for [OsmAnd](https://osmand.net): bedrock units, faults, mines, fossils,
+Geology maps for [OsmAnd](https://osmand.net): bedrock units, faults, mines, fossil sites,
 strike/dip measurements and measured rock ages packed as offline OsmAnd map files.
 The current release covers Colorado. [Install it](#install) in three steps.
 
@@ -11,8 +11,8 @@ The current release covers Colorado. [Install it](#install) in three steps.
 | ![A tapped rock unit with its description card](docs/img/unit-card.png) | ![A reference point's Media row with a stereonet, two outcrop photos and two rock columns, beside the stereonet opened full screen](docs/img/reference-point.png) |
 
 Screenshots are from the Colorado v1 release in OsmAnd on an Android tablet emulator, with the
-"Geology colours" option at its default (rock class). The same option switches to Macrostrat's map
-colours, which give each formation its own colour. The two outcrop photo thumbnails are by James St. John, CC BY 2.0, from Wikimedia Commons.
+"Geology colours" option set to rock class. Since v1.3 the default is Macrostrat's map
+colours, which give each formation its own colour; the same option switches back to rock class. The two outcrop photo thumbnails are by James St. John, CC BY 2.0, from Wikimedia Commons.
 
 ## Install
 
@@ -25,7 +25,7 @@ You need the OsmAnd app. On Android it comes in two builds, and GeOsm works in b
 The install steps are the same in both. If you have both on the phone, each keeps its own maps
 and plugins, so install GeOsm in the one you use.
 
-The current release is **Colorado v1.2**, on the
+The current release is **Colorado v1.3**, on the
 [latest release](https://github.com/Ogrueb/GeOsmAnd/releases/latest) page. On Android:
 
 1. Download [`GeOsm_Colorado.osf`](https://github.com/Ogrueb/GeOsmAnd/releases/latest/download/GeOsm_Colorado.osf)
@@ -34,10 +34,11 @@ The current release is **Colorado v1.2**, on the
    "Colorado geology" and on the add-ons you want.
 3. Configure map > Map style > **GeOsm geology**.
 
-The release holds the geology map (rock units, faults, fossil summaries, rock order), three
-add-on maps (mines, strike and dip, measured ages from USGS Geochron), 414 optional reference
-points with pictures, and the "GeOsm geology" map style. Its `INSTALL.md` has the full notes:
-the differences between OsmAnd and OsmAnd~, reference pictures, a manual route for iPhone (the plugin is untested there), updating and
+The release holds the geology map (rock units, faults, fossil summaries, rock order), five
+add-on maps (mines, strike and dip, measured ages from USGS Geochron, fossil sites from the
+Paleobiology Database, the Colorado Mineral Belt outline), 414 optional reference points with
+pictures, 298 optional fossil picture points, and the "GeOsm geology" map style. Its `INSTALL.md` has the full notes:
+the differences between OsmAnd and OsmAnd~, reference and fossil pictures, planning a trip offline, a manual route for iPhone (the plugin is untested there), updating and
 removing. Earlier versions are on the [Releases](https://github.com/Ogrueb/GeOsmAnd/releases) page.
 
 The install notes ([`pipeline/release/INSTALL.md`](pipeline/release/INSTALL.md)) also show how to make
